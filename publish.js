@@ -1,7 +1,7 @@
 export function initPublish({ t, showToast }) {
   const byId = (id) => document.getElementById(id);
   const state = { token: '', repoReady: false, files: [], resources: [], installPrompt: null, pushingAppFiles: false, committing: false };
-  const appFilePaths = ['index.html', 'styles.css', 'main.js', 'publish.js', 'capture.js', 'offline-ai.js', 'app.webmanifest', 'sitesaver-icon.svg', 'locales/en.json', 'miniapp.i18n.json'];
+  const appFilePaths = ['index.html', 'styles.css', 'packageforge.css', 'main.js', 'publish.js', 'capture.js', 'offline-ai.js', 'packageforge.js', 'app.webmanifest', 'sitesaver-icon.svg', 'locales/en.json', 'miniapp.i18n.json'];
   const githubStatus = byId('githubStatus');
   const pagesStatus = byId('pagesStatus');
   const scraperStatus = byId('scraperStatus');
@@ -179,13 +179,15 @@ export function initPublish({ t, showToast }) {
           const parsed = new DOMParser().parseFromString(source, 'text/html');
           const hasEntry = parsed.querySelector('script[type="module"][src="main.js"],script[type="module"][src="./main.js"]');
           const hasStyles = parsed.querySelector('link[rel="stylesheet"][href="styles.css"],link[rel="stylesheet"][href="./styles.css"]');
-          if (!hasEntry || !hasStyles || !parsed.getElementById('downloadForm') || !parsed.getElementById('publishView')) {
+          const hasForgeStyles = parsed.querySelector('link[rel="stylesheet"][href="packageforge.css"],link[rel="stylesheet"][href="./packageforge.css"]');
+          const hasForgeView = parsed.querySelector('[data-panel="packageforge"]');
+          if (!hasEntry || !hasStyles || !hasForgeStyles || !hasForgeView || !parsed.getElementById('downloadForm') || !parsed.getElementById('publishView')) {
             throw new Error(t('publish.pushIndexMismatch'));
           }
         }
         if (path === 'main.js') {
           const source = await blob.text();
-          if (!source.includes("'./capture.js'") || !source.includes("'./offline-ai.js'")) throw new Error(t('publish.pushModulesMissing'));
+          if (!source.includes("'./capture.js'") || !source.includes("'./offline-ai.js'") || !source.includes("'./packageforge.js'")) throw new Error(t('publish.pushModulesMissing'));
         }
         const fileName = path.split('/').pop();
         entries.push({ path, file: new File([blob], fileName, { type: blob.type || 'application/octet-stream' }) });
@@ -458,17 +460,17 @@ export function initPublish({ t, showToast }) {
     const untitled = panels.filter((panel) => !panel.querySelector('h1,h2'));
     const structuralPass = duplicates.length === 0 && brokenNav.length === 0 && unlabeled.length === 0 && untitled.length === 0;
     results.push({ pass: structuralPass, text: t('publish.testDom', { panels: panels.length, duplicateIds: duplicates.length, brokenNav: brokenNav.length, unlabeled: unlabeled.length, untitled: untitled.length }) });
-    const requiredControls = ['downloadForm', 'siteUrl', 'maxPages', 'formNotice', 'offlineModel', 'offlineInstall', 'offlinePrompt', 'offlineAsk', 'runScraper', 'exportScrape', 'runAudit'];
+    const requiredControls = ['downloadForm', 'siteUrl', 'maxPages', 'formNotice', 'offlineModel', 'offlineInstall', 'offlinePrompt', 'offlineAsk', 'runScraper', 'exportScrape', 'runAudit', 'packageForgeForm', 'forgeScrapeUrl', 'forgeScrapeMode', 'forgeScrapeConsent', 'forgeStartScrape', 'forgeClearScrape', 'forgeDownloadManifest', 'forgeDownloadText', 'forgeCopyManifest', 'forgeScrapeResults', 'forgeScrapeLog'];
     const missingControls = requiredControls.filter((id) => !byId(id));
-    results.push({ pass: missingControls.length === 0 && panels.length >= 8, text: t('publish.testCapabilities', { missing: missingControls.length ? missingControls.join(', ') : t('publish.noneMissing'), views: panels.length }) });
-    const appShell = Boolean(document.querySelector('script[type="module"][src="main.js"],script[type="module"][src="./main.js"]') && document.querySelector('link[rel="stylesheet"][href="styles.css"],link[rel="stylesheet"][href="./styles.css"]'));
+    results.push({ pass: missingControls.length === 0 && panels.length >= 9, text: t('publish.testCapabilities', { missing: missingControls.length ? missingControls.join(', ') : t('publish.noneMissing'), views: panels.length }) });
+    const appShell = Boolean(document.querySelector('script[type="module"][src="main.js"],script[type="module"][src="./main.js"]') && document.querySelector('link[rel="stylesheet"][href="styles.css"],link[rel="stylesheet"][href="./styles.css"]') && document.querySelector('link[rel="stylesheet"][href="packageforge.css"],link[rel="stylesheet"][href="./packageforge.css"]') && document.querySelector('[data-panel="packageforge"]'));
     results.push({ pass: appShell, text: t('publish.testAppShell') });
     const viewNav = Array.from(document.querySelectorAll('.nav-item[data-view]'));
     let navigationFailures = 0;
     viewNav.forEach((button) => {
       button.click();
       const expected = button.dataset.view === 'new' ? 'dashboard' : button.dataset.view;
-      if (byId(`${expected}View`)?.hidden !== false) navigationFailures += 1;
+      if (document.querySelector(`[data-panel="${expected}"]`)?.hidden !== false) navigationFailures += 1;
     });
     byId('mainNavigation').querySelector('[data-view="publish"]')?.click();
     results.push({ pass: viewNav.length >= 8 && navigationFailures === 0, text: t('publish.testNavigation', { count: viewNav.length, failed: navigationFailures }) });

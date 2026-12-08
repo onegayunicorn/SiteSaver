@@ -1,6 +1,7 @@
 import { initPublish } from './publish.js';
 import { initCapture } from './capture.js';
 import { initOfflineAI } from './offline-ai.js';
+import { initPackageForgeScraper } from './packageforge.js';
 
 let fallbackCatalog = {};
 const catalogPromise = fetch(new URL('./locales/en.json', import.meta.url), { cache: 'no-store' })
@@ -352,6 +353,7 @@ document.addEventListener('DOMContentLoaded', async () => {
     }
   });
   initOfflineAI({ t, read: safeRead, write: safeWrite });
+  initPackageForgeScraper({ t });
   byId('featureForm').addEventListener('submit', async (event) => {
     event.preventDefault();
     const featureForm = event.currentTarget;
