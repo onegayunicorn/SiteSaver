@@ -168,11 +168,21 @@ export function initPublish({ t, showToast }) {
       for (let index = 0; index < appFilePaths.length; index += 1) {
         const path = appFilePaths[index];
         status(githubStatus, t('publish.pushFetchProgress', { current: index + 1, total: appFilePaths.length, path }), 'busy');
-        const assetUrl = new URL(path, document.baseURI);
-        if (assetUrl.origin !== window.location.origin) throw new Error(t('publish.pushOriginError'));
+        const moduleOrigin = new URL(import.meta.url).origin;
+        const assetUrl = new URL(path, import.meta.url);
+        if (assetUrl.origin !== moduleOrigin) throw new Error(t('publish.pushOriginError'));
         const response = await fetch(assetUrl.href, { credentials: 'same-origin', cache: 'no-store' });
-        if (!response.ok || new URL(response.url || assetUrl.href).origin !== window.location.origin) throw new Error(t('publish.pushReadError', { path }));
+        if (!response.ok || new URL(response.url || assetUrl.href).origin !== moduleOrigin) throw new Error(t('publish.pushReadError', { path }));
         const blob = await response.blob();
+        if (path === 'index.html') {
+          const source = await blob.text();
+          const parsed = new DOMParser().parseFromString(source, 'text/html');
+          const hasEntry = parsed.querySelector('script[type="module"][src="main.js"],script[type="module"][src="./main.js"]');
+          const hasStyles = parsed.querySelector('link[rel="stylesheet"][href="styles.css"],link[rel="stylesheet"][href="./styles.css"]');
+          if (!hasEntry || !hasStyles || !parsed.getElementById('downloadForm') || !parsed.getElementById('publishView')) {
+            throw new Error(t('publish.pushIndexMismatch'));
+          }
+        }
         const fileName = path.split('/').pop();
         entries.push({ path, file: new File([blob], fileName, { type: blob.type || 'application/octet-stream' }) });
       }
