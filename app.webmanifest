@@ -1,0 +1,13 @@
+{
+  "name": "SiteSaver Website Archive",
+  "short_name": "SiteSaver",
+  "description": "Organize website archive requests and capture settings.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#F7F8FC",
+  "theme_color": "#5142D8",
+  "icons": [
+    { "src": "sitesaver-icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any maskable" }
+  ]
+}

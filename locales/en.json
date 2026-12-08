@@ -1,0 +1,166 @@
+{
+  "header": { "user": "User" },
+  "nav": {
+    "dashboard": "Dashboard", "new": "New download", "tools": "Capture Tools", "offline": "Offline AI",
+    "history": "History", "settings": "Settings", "help": "Help", "menu": "Open navigation", "closeMenu": "Close navigation"
+  },
+  "sidebar": { "tagline": "Save the web. Offline." },
+  "dashboard": {
+    "eyebrow": "YOUR WEB ARCHIVE", "welcome": "Welcome back!",
+    "subtitle": "Save your favorite websites easily and quickly.",
+    "modulesLabel": "Capture and offline AI modules"
+  },
+  "form": {
+    "title": "Download Website", "local": "Private", "urlLabel": "WEBSITE URL",
+    "urlPlaceholder": "example.com", "staticHtml": "Static HTML", "localHint": "Only the request is saved; live capture is unavailable",
+    "depth": "CRAWL DEPTH", "maxPages": "MAX PAGES", "depthOne": "This page only", "depthTwo": "2 levels",
+    "depthThree": "3 levels", "depthFive": "5 levels", "include": "INCLUDE", "advanced": "Advanced options",
+    "concurrency": "Concurrent downloads", "delay": "Request delay (ms)", "submit": "Download Website"
+  },
+  "assets": { "images": "Images", "fonts": "Fonts", "video": "Video", "audio": "Audio" },
+  "summary": {
+    "ready": "Ready to Download", "description": "Review your options and save a capture request.", "url": "Site URL",
+    "type": "Type", "depth": "Crawl depth", "pages": "Max pages", "included": "Included",
+    "levels": "{count} levels", "pageCount": "{count} pages", "none": "None selected"
+  },
+  "activity": {
+    "title": "Recent Activity", "viewAll": "View all", "loading": "Loading recent captures…",
+    "emptyTitle": "Your archive starts here", "emptyText": "Add a website above to see it in your activity."
+  },
+  "table": {
+    "website": "WEBSITE", "type": "TYPE", "pages": "PAGES", "status": "STATUS", "date": "DATE",
+    "actions": "OPTIONS", "requestSaved": "Request saved", "completed": "Completed", "running": "In progress",
+    "queued": "Queued", "failed": "Failed", "partial": "Partially failed", "cancelled": "Cancelled"
+  },
+  "downloads": {
+    "zip": "Download ZIP", "html": "Download HTML", "open": "Open offline copy", "report": "Download report",
+    "copyLocation": "Copy location", "locationCopied": "File location copied.", "copyError": "Could not copy the file location."
+  },
+  "history": {
+    "eyebrow": "YOUR LIBRARY", "title": "Download history",
+    "subtitle": "A record of the websites you’ve added to your archive.", "new": "New download",
+    "clear": "Clear history", "loading": "Loading history…", "emptyTitle": "No downloads yet",
+    "emptyText": "Your saved websites will appear here.", "emptyAction": "Start a download"
+  },
+  "settings": {
+    "eyebrow": "MAKE IT YOURS", "title": "Settings", "subtitle": "Choose the defaults for your next archive.",
+    "crawlTitle": "Crawl defaults", "crawlDesc": "These values prefill your download form.", "depth": "Default depth",
+    "concurrency": "Concurrent downloads", "delay": "Delay between requests (ms)", "timeout": "Request timeout (ms)",
+    "scrollDelay": "Scroll delay for lazy load (ms)", "assetsTitle": "Assets to include", "assetsDesc": "Choose what to include by default.",
+    "crossOrigin": "Cross-origin / CDN assets", "lazyLoad": "Scroll to trigger lazy loading",
+    "stripAnalytics": "Strip analytics and tracking scripts", "captureRequests": "Capture runtime network requests",
+    "fetchInterceptor": "Inject fetch interceptor for offline references", "saved": "Settings are saved on this device.",
+    "save": "Save settings"
+  },
+  "tools": {
+    "eyebrow": "CAPTURE WORKSPACE", "title": "Capture Tools",
+    "subtitle": "Set up a capture or explore the tools planned for SiteSaver.",
+    "page": "Page Capture", "pageStatus": "Setup available · capture service not connected",
+    "pageDesc": "Set up a single-page archive request.", "crawl": "Site Crawl",
+    "crawlDesc": "Choose crawl depth, page limit, and assets.", "screenshot": "Screenshot",
+    "screenshotDesc": "Create a full-page image of a website.", "pdf": "PDF Export",
+    "pdfDesc": "Prepare a printer-friendly copy.", "assets": "Asset Selector",
+    "assetsDesc": "Choose the asset types for future requests.", "rules": "Capture Rules",
+    "rulesDesc": "Advanced include and exclude patterns.", "preview": "Capture Preview",
+    "previewDesc": "Review pages and assets before capture.", "setupStatus": "Setup available",
+    "configure": "Configure", "notConnected": "Capture service is not connected; this saves a request only.",
+    "comingSoon": "Coming soon", "unavailable": "Unavailable", "settingsAvailable": "Settings available",
+    "openSettings": "Open settings"
+  },
+  "offline": {
+    "eyebrow": "OPTIONAL ON-DEVICE TOOLS", "title": "Offline AI", "manage": "Details",
+    "subtitle": "Explore model availability for private, on-device help with saved pages.",
+    "noVerified": "No verified, compatible model downloads are available here yet.",
+    "unavailable": "No models installed",
+    "verifyNote": "We only list models after availability, device compatibility, and license information are verified. Nothing here is currently offered as a download.",
+    "storageLabel": "Storage used", "storageUnknown": "Unavailable", "modelStatus": "Model status",
+    "noneInstalled": "No model installed", "runMode": "Run location", "notAvailable": "Not available",
+    "downloadModel": "Download model", "summarize": "Summarize saved page", "ask": "Ask about a capture",
+    "search": "Search saved pages", "localNote": "Local processing is only available after a compatible model is installed and verified."
+  },
+  "feature": {
+    "title": "Request for miniapps.ai", "teaser": "Suggest what would make your offline archive workflow better.",
+    "open": "Make a request", "eyebrow": "YOUR IDEAS MATTER",
+    "subtitle": "Share what you’d like to see in a future version of SiteSaver.",
+    "disclaimer": "This is a feature request form only. It does not mean miniapps.ai has approved or implemented these features.",
+    "messageLabel": "YOUR REQUEST", "messagePlaceholder": "Tell us what would help you most",
+    "categoryLabel": "WHAT WOULD YOU LIKE?", "offlineAI": "Free offline AI models",
+    "captureTools": "Website capture tools", "moreModules": "More capture modules",
+    "privacy": "Privacy: this request is saved only in your SiteSaver app storage on this device. It is not sent to miniapps.ai.",
+    "submit": "Submit request", "validation": "Write a short message or select at least one request category.",
+    "saved": "Your request was saved on this device. It was not sent to miniapps.ai.",
+    "saveError": "We couldn’t save your request. Your message is still here; please try again."
+  },
+  "publish": {
+    "nav": "Publish & Inspect", "eyebrow": "REPOSITORY WORKSPACE", "title": "Publish & Inspect",
+    "subtitle": "Commit selected project files, launch GitHub Pages, and inspect public web assets.",
+    "githubTag": "GitHub profile", "githubTitle": "GitHub commit", "disconnected": "Not connected",
+    "connected": "Token verified", "githubDescription": "Choose project files or a folder, then commit them together to a repository you can write to.",
+    "tokenWarningTitle": "Token safety", "tokenWarning": "Use a fine-grained token with Contents access for this repository. It stays in memory only and is cleared when you reload.",
+    "tokenLabel": "GITHUB TOKEN", "tokenPlaceholder": "github_pat_…", "clearToken": "Clear",
+    "ownerLabel": "Owner", "repoLabel": "Repository", "repoPlaceholder": "SiteSaver", "branchLabel": "Branch",
+    "commitLabel": "Commit message", "verifyButton": "Verify token & repository", "chooseFiles": "Choose files",
+    "chooseFolder": "Choose folder", "noFiles": "No files selected.", "pushAppButton": "Push app files to repo", "commitButton": "Commit selected files",
+    "pushLoading": "Preparing {count} app files…", "pushFetchProgress": "Loading {current} of {total}: {path}",
+    "pushOriginError": "App file loading was blocked because it left this site.", "pushReadError": "Could not load {path} from the running app.",
+    "pushConfirmReady": "App files are ready. Confirm the commit to {repo} to push them.", "pushReadFailed": "Could not gather app files. Choose a folder manually and try again.", "pushCanceled": "Push canceled. No commit was created.",
+    "githubIdle": "Verify access, then choose files to publish.", "permissionSummary": "What permissions does this need?",
+    "permissionHelp": "The token needs repository Contents read/write permission. Pages publishing may need Pages permission too. Never paste a token into a shared device.",
+    "launchTitle": "Launch site", "launchDescription": "Enable GitHub Pages for the repository and selected branch. Pages must be available for the repository plan.",
+    "launchButton": "Launch GitHub Pages", "pagesIdle": "Verify a repository before enabling Pages.",
+    "installTitle": "Install dashboard", "installDescription": "Install this dashboard as an app when your browser supports it. Installation does not make captures available offline.",
+    "installButton": "Install web app", "installIdle": "Install availability depends on your browser and hosting context.",
+    "scraperTitle": "Runtime asset scraper", "scraperBadge": "Public resources only",
+    "scraperDescription": "Fetch a public page or a direct .js, .css, .json, or webmanifest URL. Browser CORS rules may prevent access.",
+    "scraperUrlLabel": "PAGE OR RESOURCE URL", "scraperPlaceholder": "https://example.com", "scrapeButton": "Inspect",
+    "exportScrape": "Export fetched text as JSON", "clearScrape": "Clear results", "scraperIdle": "Nothing fetched yet.",
+    "auditTitle": "Page audit & smoke tests", "auditDescription": "Check view navigation, form labels, unique IDs, links, and core dashboard operations.",
+    "auditButton": "Run dashboard audit", "tokenVerified": "Token verified for {user}.", "repoVerified": "Repository verified: {repo} ({branch}).",
+    "invalidOwner": "Enter a valid GitHub owner name.", "invalidRepo": "Enter a valid repository name.", "invalidBranch": "Enter a valid branch name.",
+    "enterToken": "Enter a GitHub token first.", "githubChecking": "Checking token and repository access…", "githubUnavailable": "GitHub could not be reached. Check your connection and browser permissions.",
+    "githubFailure": "GitHub returned status {status}.", "noPushPermission": "Repository is readable, but this token has no push permission.",
+    "filesSelected": "{count} file(s) selected · {size}.", "commitSuccess": "Commit created: {sha}.",
+    "confirmCommit": "Commit {count} file(s) to {repo} on {branch}?", "commitProgress": "Preparing {current} of {total}: {path}",
+    "defaultCommit": "Publish SiteSaver dashboard", "commitFailed": "The commit failed. Check token access and try again.",
+    "pagesChecking": "Requesting GitHub Pages setup…", "pagesFailed": "GitHub Pages could not be enabled. Check repository plan and Pages permissions.",
+    "invalidUrl": "Enter a complete valid URL beginning with https://.", "publicOnly": "Use a public HTTP or HTTPS address without login details.",
+    "privateBlocked": "Local and private network addresses are not supported.", "resourceFailed": "Could not fetch this resource.",
+    "discovering": "Reading the page and discovering script, style, JSON, and manifest references…", "httpFailure": "The resource returned HTTP {status}.",
+    "pageLimit": "The page is over the 1 MB inspection limit. Enter a direct resource URL instead.", "resourceLimit": "The resource is over the 1 MB inspection limit.", "redirectType": "The resource redirected to a file type that is not supported.",
+    "noResources": "No supported .js, .css, .json, or webmanifest resources were found.", "fetchProgress": "Fetching {current} of {total}…",
+    "downloadResource": "Download text file", "pass": "PASS", "check": "CHECK", "testDom": "Dashboard structure · {panels} views, {duplicateIds} duplicate IDs, {brokenNav} broken navigation targets, {unlabeled} unlabeled controls, {untitled} untitled views",
+    "pagesSuccess": "GitHub Pages is ready at {url}.", "installUnsupported": "Your browser does not offer an install prompt here. Try the browser menu on the published site.",
+    "installPrompted": "Choose Install in the browser prompt to finish.", "installDone": "App installation completed.",
+    "scrapeCount": "Fetched {ok} resource(s); {failed} could not be read.", "scrapeLimit": "The selection exceeds the safe file count or size limit.",
+    "auditSummary": "Audit finished: {passed} passed, {failed} needs attention.", "testValidUrl": "Valid public URL checks", "testBadUrl": "Private URL blocking check",
+    "testExtensions": "Supported resource type checks", "corsError": "The browser blocked this request (often due to CORS). Try a direct public asset URL or allow access on that site."
+  },
+  "help": {
+    "eyebrow": "HERE TO HELP", "title": "A little more about SiteSaver",
+    "subtitle": "Keep a useful copy of the web, ready when you are.",
+    "aboutTitle": "Your website archive, made simple",
+    "aboutText": "SiteSaver is designed to help you keep a portable copy of the websites you love for offline reading, learning, and reference.",
+    "prototypeNote": "This dashboard is a front-end preview. Capturing live websites and creating ZIP archives requires a connected capture service or browser extension.",
+    "featuresTitle": "Designed for better archives",
+    "featureOne": "Organize website requests with crawl depth and page limits.",
+    "featureTwo": "Choose which asset types to include in your archive.",
+    "featureThree": "Keep a history of your recent archive requests.",
+    "featureFour": "Your settings and history stay in your personal app storage.",
+    "cta": "Create a download request"
+  },
+  "footer": { "caption": "A calmer way to keep what matters on the web.", "private": "Your activity is private" },
+  "messages": {
+    "storageReadError": "Couldn’t load saved data. You can still use the dashboard.",
+    "storageWriteError": "Couldn’t save changes right now. Please try again.",
+    "profile": "You’re viewing your personal SiteSaver workspace.",
+    "themeError": "Theme changed for this visit, but couldn’t be saved.",
+    "settingsNotSaved": "Couldn’t save settings. Please try again.",
+    "settingsSaved": "Your preferences have been saved.", "historyEmpty": "Your history is already empty.",
+    "historyCleared": "History cleared.", "historyClearedLocal": "History cleared for this visit.",
+    "invalidUrl": "Enter a valid website address, such as example.com.",
+    "requestSaved": "Request for {domain} added to your history. Website capture is not connected yet.",
+    "requestToast": "Download request saved to your history.",
+    "requestLocal": "Request added for this visit. Persistent storage isn’t available.",
+    "savingRequest": "Saving request…"
+  }
+}
