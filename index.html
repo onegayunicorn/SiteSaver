@@ -1,4 +1,6 @@
-<!DOCTYPE html><html lang="en" dir="ltr"><head><link rel="preload" href="_miniapp/i18n/manifest.json" as="fetch" type="application/json" crossorigin="anonymous">
+<!DOCTYPE html>
+<html lang="en">
+<head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="theme-color" content="#f7f8fc">
@@ -9,571 +11,113 @@
 <body>
   <header class="topbar">
     <a class="brand" href="#dashboard" aria-label="SiteSaver dashboard" data-view-link="dashboard">
-      <span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 3v11m0 0 4-4m-4 4-4-4M5 15v4a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-4"></path></svg></span>
+      <span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 3v11m0 0 4-4m-4 4-4-4M5 15v4a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-4"/></svg></span>
       <span>SiteSaver</span>
     </a>
-    <button class="mobile-menu-button" id="mobileNavToggle" type="button" aria-controls="mainNavigation" aria-expanded="false" data-i18n-aria-label="nav.menu" aria-label="Open navigation"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"></path></svg></button>
+    <button class="mobile-menu-button" id="mobileNavToggle" type="button" aria-controls="mainNavigation" aria-expanded="false" data-i18n-aria-label="nav.menu" aria-label="Open navigation"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button>
     <div class="topbar-actions">
-      <button class="icon-button theme-button" id="themeToggle" type="button" aria-label="Toggle dark mode" title="Toggle dark mode"><svg viewBox="0 0 24 24"><path d="M20.3 15.4A8.5 8.5 0 0 1 8.6 3.7 8.5 8.5 0 1 0 20.3 15.4Z"></path></svg></button>
-      <button class="profile-button" id="profileButton" type="button" aria-label="User profile"><span class="avatar">U</span><span data-i18n="header.user">User</span><svg class="chevron" viewBox="0 0 24 24" aria-hidden="true"><path d="m7 10 5 5 5-5"></path></svg></button>
+      <button class="icon-button theme-button" id="themeToggle" type="button" aria-label="Toggle dark mode" title="Toggle dark mode"><svg viewBox="0 0 24 24"><path d="M20.3 15.4A8.5 8.5 0 0 1 8.6 3.7 8.5 8.5 0 1 0 20.3 15.4Z"/></svg></button>
+      <button class="profile-button" id="profileButton" type="button" aria-label="User profile"><span class="avatar">U</span><span data-i18n="header.user">User</span><svg class="chevron" viewBox="0 0 24 24" aria-hidden="true"><path d="m7 10 5 5 5-5"/></svg></button>
     </div>
   </header>
-  <button class="mobile-nav-backdrop" id="mobileNavBackdrop" type="button" aria-label="Close navigation" data-i18n-aria-label="nav.closeMenu" hidden=""></button>
+  <button class="mobile-nav-backdrop" id="mobileNavBackdrop" type="button" aria-label="Close navigation" data-i18n-aria-label="nav.closeMenu" hidden></button>
 
   <div class="shell">
     <aside class="sidebar" aria-label="Main navigation">
       <nav class="nav-list" id="mainNavigation">
-        <button class="nav-item active" type="button" data-view="dashboard"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="8" height="8" rx="2"></rect><rect x="13" y="3" width="8" height="5" rx="2"></rect><rect x="13" y="10" width="8" height="11" rx="2"></rect><rect x="3" y="13" width="8" height="8" rx="2"></rect></svg><span data-i18n="nav.dashboard">Dashboard</span></button>
-        <button class="nav-item" type="button" data-view="new"><svg viewBox="0 0 24 24"><path d="M12 16V4m0 12 4-4m-4 4-4-4M5 15v4a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-4"></path></svg><span data-i18n="nav.new">New download</span></button>
-        <button class="nav-item" type="button" data-view="tools"><svg viewBox="0 0 24 24"><path d="M14 6.5 17.5 10M4 20l4.5-1 10.8-10.8a2.5 2.5 0 0 0-3.5-3.5L5 15.5 4 20Z"></path><path d="m13 7 4 4"></path></svg><span data-i18n="nav.tools">Capture Tools</span></button>
-        <button class="nav-item" type="button" data-view="offline"><svg viewBox="0 0 24 24"><path d="M12 3v3m0 12v3M3 12h3m12 0h3M5.6 5.6l2.1 2.1m8.6 8.6 2.1 2.1m0-12.8-2.1 2.1m-8.6 8.6-2.1 2.1"></path><circle cx="12" cy="12" r="4"></circle></svg><span data-i18n="nav.offline">Offline AI</span></button>
-        <button class="nav-item" type="button" data-view="history"><svg viewBox="0 0 24 24"><path d="M3 12a9 9 0 1 0 2.6-6.4L3 8"></path><path d="M3 3v5h5m4-1v5l3 2"></path></svg><span data-i18n="nav.history">History</span><span class="nav-count" id="historyCount">3</span></button>
-        <button class="nav-item" type="button" data-view="settings"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"></circle><path d="m19.4 15 .1.1 1.4 1.1-1.4 2.4-1.7-.7a8 8 0 0 1-1.7 1l-.3 1.8h-2.8l-.3-1.8a8 8 0 0 1-1.7-1l-1.7.7-1.4-2.4 1.4-1.1a8 8 0 0 1 0-2l-1.4-1.1 1.4-2.4 1.7.7a8 8 0 0 1 1.7-1l.3-1.8h2.8l.3 1.8a8 8 0 0 1 1.7 1l1.7-.7 1.4 2.4-1.4 1.1a8 8 0 0 1 0 2Z" transform="translate(-1 -1)"></path></svg><span data-i18n="nav.settings">Settings</span></button>
-        <button class="nav-item" type="button" data-view="help"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"></circle><path d="M9.6 9a2.5 2.5 0 1 1 4.3 1.8c-1.1 1.1-1.9 1.4-1.9 3M12 17h.01"></path></svg><span data-i18n="nav.help">Help</span></button>
-        <button class="nav-item" type="button" data-view="publish"><svg viewBox="0 0 24 24"><path d="M12 3v12m0 0 4-4m-4 4-4-4M4 17v3h16v-3"></path><circle cx="18" cy="6" r="3"></circle></svg><span data-i18n="publish.nav">Publish &amp; Inspect</span></button>
+        <button class="nav-item active" type="button" data-view="dashboard"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="8" height="8" rx="2"/><rect x="13" y="3" width="8" height="5" rx="2"/><rect x="13" y="10" width="8" height="11" rx="2"/><rect x="3" y="13" width="8" height="8" rx="2"/></svg><span data-i18n="nav.dashboard">Dashboard</span></button>
+        <button class="nav-item" type="button" data-view="new"><svg viewBox="0 0 24 24"><path d="M12 16V4m0 12 4-4m-4 4-4-4M5 15v4a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-4"/></svg><span data-i18n="nav.new">New download</span></button>
+        <button class="nav-item" type="button" data-view="tools"><svg viewBox="0 0 24 24"><path d="M14 6.5 17.5 10M4 20l4.5-1 10.8-10.8a2.5 2.5 0 0 0-3.5-3.5L5 15.5 4 20Z"/><path d="m13 7 4 4"/></svg><span data-i18n="nav.tools">Capture Tools</span></button>
+        <button class="nav-item" type="button" data-view="offline"><svg viewBox="0 0 24 24"><path d="M12 3v3m0 12v3M3 12h3m12 0h3M5.6 5.6l2.1 2.1m8.6 8.6 2.1 2.1m0-12.8-2.1 2.1m-8.6 8.6-2.1 2.1"/><circle cx="12" cy="12" r="4"/></svg><span data-i18n="nav.offline">Offline AI</span></button>
+        <button class="nav-item" type="button" data-view="history"><svg viewBox="0 0 24 24"><path d="M3 12a9 9 0 1 0 2.6-6.4L3 8"/><path d="M3 3v5h5m4-1v5l3 2"/></svg><span data-i18n="nav.history">History</span><span class="nav-count" id="historyCount">3</span></button>
+        <button class="nav-item" type="button" data-view="settings"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="m19.4 15 .1.1 1.4 1.1-1.4 2.4-1.7-.7a8 8 0 0 1-1.7 1l-.3 1.8h-2.8l-.3-1.8a8 8 0 0 1-1.7-1l-1.7.7-1.4-2.4 1.4-1.1a8 8 0 0 1 0-2l-1.4-1.1 1.4-2.4 1.7.7a8 8 0 0 1 1.7-1l.3-1.8h2.8l.3 1.8a8 8 0 0 1 1.7 1l1.7-.7 1.4 2.4-1.4 1.1a8 8 0 0 1 0 2Z" transform="translate(-1 -1)"/></svg><span data-i18n="nav.settings">Settings</span></button>
+        <button class="nav-item" type="button" data-view="help"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9.6 9a2.5 2.5 0 1 1 4.3 1.8c-1.1 1.1-1.9 1.4-1.9 3M12 17h.01"/></svg><span data-i18n="nav.help">Help</span></button>
+        <button class="nav-item" type="button" data-view="publish"><svg viewBox="0 0 24 24"><path d="M12 3v12m0 0 4-4m-4 4-4-4M4 17v3h16v-3"/><circle cx="18" cy="6" r="3"/></svg><span data-i18n="publish.nav">Publish &amp; Inspect</span></button>
       </nav>
-      <div class="sidebar-note"><span class="mini-logo"><svg viewBox="0 0 24 24"><path d="M12 3v11m0 0 4-4m-4 4-4-4M5 15v4a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-4"></path></svg></span><div><strong>SiteSaver</strong><small data-i18n="sidebar.tagline">Save the web. Offline.</small></div></div>
+      <div class="sidebar-note"><span class="mini-logo"><svg viewBox="0 0 24 24"><path d="M12 3v11m0 0 4-4m-4 4-4-4M5 15v4a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-4"/></svg></span><div><strong>SiteSaver</strong><small data-i18n="sidebar.tagline">Save the web. Offline.</small></div></div>
     </aside>
 
     <main class="main-content">
       <section class="view-panel" id="dashboardView" data-panel="dashboard">
         <div class="welcome-row">
           <div><p class="eyebrow" data-i18n="dashboard.eyebrow">YOUR WEB ARCHIVE</p><h1 data-i18n="dashboard.welcome">Welcome back!</h1><p class="subtitle" data-i18n="dashboard.subtitle">Save your favorite websites easily and quickly.</p></div>
-          <div class="welcome-art" aria-hidden="true"><div class="art-window"><span></span><span></span><span></span><div class="art-globe"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"></circle><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"></path></svg></div><div class="art-download">↓</div></div></div>
+          <div class="welcome-art" aria-hidden="true"><div class="art-window"><span></span><span></span><span></span><div class="art-globe"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg></div><div class="art-download">↓</div></div></div>
         </div>
         <div class="primary-grid">
           <section class="card form-card" id="downloadCard">
-            <div class="card-title"><span class="title-icon"><svg viewBox="0 0 24 24"><path d="M10 13a5 5 0 0 0 7.1 0l3-3A5 5 0 0 0 13 2.9l-1.7 1.7"></path><path d="M14 11a5 5 0 0 0-7.1 0l-3 3A5 5 0 0 0 11 21.1l1.7-1.7"></path></svg></span><h2 data-i18n="form.title">Download Website</h2><span class="local-badge"><span></span><span data-i18n="form.local">Private</span></span></div>
+            <div class="card-title"><span class="title-icon"><svg viewBox="0 0 24 24"><path d="M10 13a5 5 0 0 0 7.1 0l3-3A5 5 0 0 0 13 2.9l-1.7 1.7"/><path d="M14 11a5 5 0 0 0-7.1 0l-3 3A5 5 0 0 0 11 21.1l1.7-1.7"/></svg></span><h2 data-i18n="form.title">Download Website</h2><span class="local-badge"><span></span><span data-i18n="form.local">Private</span></span></div>
             <form id="downloadForm">
               <label class="field-label" for="siteUrl" data-i18n="form.urlLabel">WEBSITE URL</label>
-              <div class="url-field"><span class="url-prefix">https://</span><input id="siteUrl" name="url" type="text" inputmode="url" autocomplete="url" placeholder="example.com" data-i18n-placeholder="form.urlPlaceholder" required=""></div>
-              <div class="form-meta"><span class="format-pill"><span class="format-dot"></span><span data-i18n="form.staticHtml">Static HTML</span></span><span class="meta-hint" data-i18n="form.localHint">Only the request is saved; live capture is unavailable</span></div>
+              <div class="url-field"><span class="url-prefix">https://</span><input id="siteUrl" name="url" type="text" inputmode="url" autocomplete="url" placeholder="example.com" data-i18n-placeholder="form.urlPlaceholder" required></div>
+              <div class="form-meta"><span class="format-pill"><span class="format-dot"></span><span data-i18n="form.staticHtml">Static HTML</span></span><span class="meta-hint" data-i18n="form.localHint">Saved as an offline archive</span></div>
               <div class="field-pair">
-                <div class="field-group"><label class="field-label" for="crawlDepth" data-i18n="form.depth">CRAWL DEPTH</label><select id="crawlDepth" name="depth"><option value="1" data-i18n="form.depthOne">This page only</option><option value="2" data-i18n="form.depthTwo">2 levels</option><option value="3" selected="" data-i18n="form.depthThree">3 levels</option><option value="5" data-i18n="form.depthFive">5 levels</option></select></div>
+                <div class="field-group"><label class="field-label" for="crawlDepth" data-i18n="form.depth">CRAWL DEPTH</label><select id="crawlDepth" name="depth"><option value="1" data-i18n="form.depthOne">This page only</option><option value="2" data-i18n="form.depthTwo">2 levels</option><option value="3" selected data-i18n="form.depthThree">3 levels</option><option value="5" data-i18n="form.depthFive">5 levels</option></select></div>
                 <div class="field-group"><label class="field-label" for="maxPages" data-i18n="form.maxPages">MAX PAGES</label><input id="maxPages" name="maxPages" type="number" min="1" max="500" value="30"></div>
               </div>
               <fieldset class="include-field"><legend class="field-label" data-i18n="form.include">INCLUDE</legend><div class="chip-list">
-                <label class="check-chip"><input type="checkbox" name="assets" value="CSS" checked=""><span>CSS</span></label><label class="check-chip"><input type="checkbox" name="assets" value="JavaScript" checked=""><span>JS</span></label><label class="check-chip"><input type="checkbox" name="assets" value="Images" checked=""><span data-i18n="assets.images">Images</span></label><label class="check-chip"><input type="checkbox" name="assets" value="Fonts" checked=""><span data-i18n="assets.fonts">Fonts</span></label><label class="check-chip"><input type="checkbox" name="assets" value="Video"><span data-i18n="assets.video">Video</span></label><label class="check-chip"><input type="checkbox" name="assets" value="Audio"><span data-i18n="assets.audio">Audio</span></label>
+                <label class="check-chip"><input type="checkbox" name="assets" value="CSS" checked><span>CSS</span></label><label class="check-chip"><input type="checkbox" name="assets" value="JavaScript" checked><span>JS</span></label><label class="check-chip"><input type="checkbox" name="assets" value="Images" checked><span data-i18n="assets.images">Images</span></label><label class="check-chip"><input type="checkbox" name="assets" value="Fonts" checked><span data-i18n="assets.fonts">Fonts</span></label><label class="check-chip"><input type="checkbox" name="assets" value="Video"><span data-i18n="assets.video">Video</span></label><label class="check-chip"><input type="checkbox" name="assets" value="Audio"><span data-i18n="assets.audio">Audio</span></label>
               </div></fieldset>
-              <details class="advanced"><summary><span><svg viewBox="0 0 24 24"><path d="M12 8v4l3 2"></path><circle cx="12" cy="12" r="9"></circle></svg><span data-i18n="form.advanced">Advanced options</span></span><svg class="summary-chevron" viewBox="0 0 24 24"><path d="m7 10 5 5 5-5"></path></svg></summary><div class="advanced-content"><label for="concurrency" data-i18n="form.concurrency">Concurrent downloads</label><input id="concurrency" type="number" min="1" max="12" value="6"><label for="requestDelay" data-i18n="form.delay">Request delay (ms)</label><input id="requestDelay" type="number" min="0" max="10000" value="0"></div></details>
-              <button class="primary-button" id="downloadSubmit" type="submit"><svg viewBox="0 0 24 24"><path d="M12 3v11m0 0 4-4m-4 4-4-4M5 15v4a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-4"></path></svg><span id="downloadSubmitLabel" data-i18n="form.submit">Download Website</span><span class="button-arrow" aria-hidden="true">→</span></button>
-              <p class="form-notice" id="formNotice" role="status" aria-live="polite" hidden=""></p>
+              <details class="advanced"><summary><span><svg viewBox="0 0 24 24"><path d="M12 8v4l3 2"/><circle cx="12" cy="12" r="9"/></svg><span data-i18n="form.advanced">Advanced options</span></span><svg class="summary-chevron" viewBox="0 0 24 24"><path d="m7 10 5 5 5-5"/></svg></summary><div class="advanced-content"><label for="concurrency" data-i18n="form.concurrency">Concurrent downloads</label><input id="concurrency" type="number" min="1" max="12" value="6"><label for="requestDelay" data-i18n="form.delay">Request delay (ms)</label><input id="requestDelay" type="number" min="0" max="10000" value="0"></div></details>
+              <button class="primary-button" id="downloadSubmit" type="submit"><svg viewBox="0 0 24 24"><path d="M12 3v11m0 0 4-4m-4 4-4-4M5 15v4a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-4"/></svg><span id="downloadSubmitLabel" data-i18n="form.submit">Download Website</span><span class="button-arrow" aria-hidden="true">→</span></button>
+              <p class="form-notice" id="formNotice" role="status" aria-live="polite" hidden></p>
             </form>
           </section>
 
           <aside class="card summary-card" aria-labelledby="summaryTitle">
-            <div class="summary-hero"><div class="globe-icon"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"></circle><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"></path></svg></div><h2 id="summaryTitle" data-i18n="summary.ready">Ready to Download</h2><p data-i18n="summary.description">Review your options and save a capture request.</p></div>
-            <div class="summary-list"><div class="summary-row"><span class="summary-icon"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"></circle><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"></path></svg></span><div><small data-i18n="summary.url">Site URL</small><strong id="summaryUrl">—</strong></div></div><div class="summary-row"><span class="summary-icon"><svg viewBox="0 0 24 24"><path d="M4 5h16v14H4zM4 9h16M8 7h.01M11 7h.01"></path></svg></span><div><small data-i18n="summary.type">Type</small><strong data-i18n="form.staticHtml">Static HTML</strong></div></div><div class="summary-row"><span class="summary-icon"><svg viewBox="0 0 24 24"><path d="M4 5h16M4 12h10M4 19h6"></path><circle cx="18" cy="12" r="3"></circle></svg></span><div><small data-i18n="summary.depth">Crawl depth</small><strong id="summaryDepth">3 levels</strong></div></div><div class="summary-row"><span class="summary-icon"><svg viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="2"></rect><path d="M8 8h8M8 12h8M8 16h4"></path></svg></span><div><small data-i18n="summary.pages">Max pages</small><strong id="summaryPages">30 pages</strong></div></div><div class="summary-row"><span class="summary-icon"><svg viewBox="0 0 24 24"><path d="m5 12 4 4L19 6"></path></svg></span><div><small data-i18n="summary.included">Included</small><strong id="summaryIncluded">CSS, JS, Images, Fonts</strong></div></div></div>
+            <div class="summary-hero"><div class="globe-icon"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg></div><h2 id="summaryTitle" data-i18n="summary.ready">Ready to Download</h2><p data-i18n="summary.description">Your offline archive is one step away.</p></div>
+            <div class="summary-list"><div class="summary-row"><span class="summary-icon"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg></span><div><small data-i18n="summary.url">Site URL</small><strong id="summaryUrl">—</strong></div></div><div class="summary-row"><span class="summary-icon"><svg viewBox="0 0 24 24"><path d="M4 5h16v14H4zM4 9h16M8 7h.01M11 7h.01"/></svg></span><div><small data-i18n="summary.type">Type</small><strong data-i18n="form.staticHtml">Static HTML</strong></div></div><div class="summary-row"><span class="summary-icon"><svg viewBox="0 0 24 24"><path d="M4 5h16M4 12h10M4 19h6"/><circle cx="18" cy="12" r="3"/></svg></span><div><small data-i18n="summary.depth">Crawl depth</small><strong id="summaryDepth">3 levels</strong></div></div><div class="summary-row"><span class="summary-icon"><svg viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="2"/><path d="M8 8h8M8 12h8M8 16h4"/></svg></span><div><small data-i18n="summary.pages">Max pages</small><strong id="summaryPages">30 pages</strong></div></div><div class="summary-row"><span class="summary-icon"><svg viewBox="0 0 24 24"><path d="m5 12 4 4L19 6"/></svg></span><div><small data-i18n="summary.included">Included</small><strong id="summaryIncluded">CSS, JS, Images, Fonts</strong></div></div></div>
           </aside>
         </div>
         <section class="dashboard-modules" data-i18n-aria-label="dashboard.modulesLabel" aria-label="Capture and offline AI modules">
-          <section class="card module-preview-card"><div class="section-heading"><div class="heading-left"><span class="heading-icon"><svg viewBox="0 0 24 24"><path d="M14 6.5 17.5 10M4 20l4.5-1 10.8-10.8a2.5 2.5 0 0 0-3.5-3.5L5 15.5 4 20Z"></path></svg></span><h2 data-i18n="tools.title">Capture Tools</h2></div><button class="text-link" type="button" data-view="tools"><span data-i18n="activity.viewAll">View all</span><span aria-hidden="true">→</span></button></div><div class="quick-tools"><button class="quick-tool" type="button" data-view="new" data-tool="page"><span class="quick-tool-icon"><svg viewBox="0 0 24 24"><path d="M6 3h9l4 4v14H6zM14 3v5h5M9 13h7M9 17h7"></path></svg></span><span><strong data-i18n="tools.page">Page Capture</strong><small data-i18n="tools.pageStatus">Setup available · capture service not connected</small></span><span aria-hidden="true">→</span></button><button class="quick-tool" type="button" data-view="new" data-tool="crawl"><span class="quick-tool-icon"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"></circle><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"></path></svg></span><span><strong data-i18n="tools.crawl">Site Crawl</strong><small data-i18n="tools.pageStatus">Setup available · capture service not connected</small></span><span aria-hidden="true">→</span></button><button class="quick-tool" type="button" data-view="tools"><span class="quick-tool-icon"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"></rect><circle cx="12" cy="12" r="3"></circle><path d="m7 5 1-2h8l1 2"></path></svg></span><span><strong data-i18n="tools.screenshot">Screenshot</strong><small data-i18n="tools.comingSoon">Coming soon</small></span><span aria-hidden="true">→</span></button><button class="quick-tool" type="button" data-view="tools"><span class="quick-tool-icon"><svg viewBox="0 0 24 24"><path d="M6 3h9l4 4v14H6zM14 3v5h5M9 13h7M9 17h7"></path></svg></span><span><strong data-i18n="tools.pdf">PDF Export</strong><small data-i18n="tools.comingSoon">Coming soon</small></span><span aria-hidden="true">→</span></button></div></section>
-          <section class="card offline-preview-card"><div class="section-heading"><div class="heading-left"><span class="heading-icon"><svg viewBox="0 0 24 24"><path d="M12 3v3m0 12v3M3 12h3m12 0h3M5.6 5.6l2.1 2.1m8.6 8.6 2.1 2.1m0-12.8-2.1 2.1m-8.6 8.6-2.1 2.1"></path><circle cx="12" cy="12" r="4"></circle></svg></span><h2 data-i18n="offline.title">Offline AI</h2></div><button class="text-link" type="button" data-view="offline"><span data-i18n="offline.manage">Details</span><span aria-hidden="true">→</span></button></div><p class="module-copy" data-i18n="offline.noVerified">No verified, compatible model downloads are available here yet.</p><span class="status-label status-unavailable" data-i18n="offline.unavailable">No models installed</span></section>
+          <section class="card module-preview-card"><div class="section-heading"><div class="heading-left"><span class="heading-icon"><svg viewBox="0 0 24 24"><path d="M14 6.5 17.5 10M4 20l4.5-1 10.8-10.8a2.5 2.5 0 0 0-3.5-3.5L5 15.5 4 20Z"/></svg></span><h2 data-i18n="tools.title">Capture Tools</h2></div><button class="text-link" type="button" data-view="tools"><span data-i18n="activity.viewAll">View all</span><span aria-hidden="true">→</span></button></div><div class="quick-tools"><button class="quick-tool" type="button" data-view="new" data-tool="page"><span class="quick-tool-icon"><svg viewBox="0 0 24 24"><path d="M6 3h9l4 4v14H6zM14 3v5h5M9 13h7M9 17h7"/></svg></span><span><strong data-i18n="tools.page">Page Capture</strong><small data-i18n="tools.pageStatus">Setup available · capture service not connected</small></span><span aria-hidden="true">→</span></button><button class="quick-tool" type="button" data-view="new" data-tool="crawl"><span class="quick-tool-icon"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg></span><span><strong data-i18n="tools.crawl">Site Crawl</strong><small data-i18n="tools.pageStatus">Setup available · capture service not connected</small></span><span aria-hidden="true">→</span></button><button class="quick-tool" type="button" data-view="tools"><span class="quick-tool-icon"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="12" cy="12" r="3"/><path d="m7 5 1-2h8l1 2"/></svg></span><span><strong data-i18n="tools.screenshot">Screenshot</strong><small data-i18n="tools.comingSoon">Coming soon</small></span><span aria-hidden="true">→</span></button><button class="quick-tool" type="button" data-view="tools"><span class="quick-tool-icon"><svg viewBox="0 0 24 24"><path d="M6 3h9l4 4v14H6zM14 3v5h5M9 13h7M9 17h7"/></svg></span><span><strong data-i18n="tools.pdf">PDF Export</strong><small data-i18n="tools.comingSoon">Coming soon</small></span><span aria-hidden="true">→</span></button></div></section>
+          <section class="card offline-preview-card"><div class="section-heading"><div class="heading-left"><span class="heading-icon"><svg viewBox="0 0 24 24"><path d="M12 3v3m0 12v3M3 12h3m12 0h3M5.6 5.6l2.1 2.1m8.6 8.6 2.1 2.1m0-12.8-2.1 2.1m-8.6 8.6-2.1 2.1"/><circle cx="12" cy="12" r="4"/></svg></span><h2 data-i18n="offline.title">Offline AI</h2></div><button class="text-link" type="button" data-view="offline"><span data-i18n="offline.manage">Details</span><span aria-hidden="true">→</span></button></div><p class="module-copy" data-i18n="offline.noVerified">No verified, compatible model downloads are available here yet.</p><span class="status-label status-unavailable" data-i18n="offline.unavailable">No models installed</span></section>
         </section>
         <section class="card feature-callout"><div><strong data-i18n="feature.title">Request for miniapps.ai</strong><p data-i18n="feature.teaser">Suggest what would make your offline archive workflow better.</p></div><button class="secondary-button" type="button" data-view="feature" data-i18n="feature.open">Make a request</button></section>
-        <section class="card activity-card"><div class="section-heading"><div class="heading-left"><span class="heading-icon"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"></circle><path d="M12 7v5l3 2"></path></svg></span><h2 data-i18n="activity.title">Recent Activity</h2></div><button class="text-link" type="button" data-view="history"><span data-i18n="activity.viewAll">View all</span><span aria-hidden="true">→</span></button></div><div class="table-wrap"><table><thead><tr><th data-i18n="table.website">WEBSITE</th><th data-i18n="table.type">TYPE</th><th data-i18n="table.pages">PAGES</th><th data-i18n="table.status">STATUS</th><th data-i18n="table.date">DATE</th><th data-i18n="table.actions">OPTIONS</th></tr></thead><tbody id="recentRows"></tbody></table><div class="loading-state" id="recentLoading" role="status" hidden=""><span class="loading-spinner" aria-hidden="true"></span><span data-i18n="activity.loading">Loading recent captures…</span></div><div class="empty-state" id="recentEmpty" hidden=""><span class="empty-icon"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"></circle><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"></path></svg></span><strong data-i18n="activity.emptyTitle">Your archive starts here</strong><p data-i18n="activity.emptyText">Add a website above to see it in your activity.</p></div></div></section>
+        <section class="card activity-card"><div class="section-heading"><div class="heading-left"><span class="heading-icon"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></span><h2 data-i18n="activity.title">Recent Activity</h2></div><button class="text-link" type="button" data-view="history"><span data-i18n="activity.viewAll">View all</span><span aria-hidden="true">→</span></button></div><div class="table-wrap"><table><thead><tr><th data-i18n="table.website">WEBSITE</th><th data-i18n="table.type">TYPE</th><th data-i18n="table.pages">PAGES</th><th data-i18n="table.status">STATUS</th><th data-i18n="table.date">DATE</th><th data-i18n="table.actions">OPTIONS</th></tr></thead><tbody id="recentRows"></tbody></table><div class="loading-state" id="recentLoading" role="status" hidden><span class="loading-spinner" aria-hidden="true"></span><span data-i18n="activity.loading">Loading recent captures…</span></div><div class="empty-state" id="recentEmpty" hidden><span class="empty-icon"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg></span><strong data-i18n="activity.emptyTitle">Your archive starts here</strong><p data-i18n="activity.emptyText">Add a website above to see it in your activity.</p></div></div></section>
       </section>
 
-      <section class="view-panel secondary-view" id="historyView" data-panel="history" hidden=""><div class="page-heading"><div><p class="eyebrow" data-i18n="history.eyebrow">YOUR LIBRARY</p><h1 data-i18n="history.title">Download history</h1><p class="subtitle" data-i18n="history.subtitle">A record of the websites you’ve added to your archive.</p></div><button class="secondary-button" type="button" data-view="new"><span>＋</span><span data-i18n="history.new">New download</span></button></div><section class="card history-card"><div class="section-heading"><div class="heading-left"><span class="heading-icon"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"></circle><path d="M12 7v5l3 2"></path></svg></span><h2 data-i18n="activity.title">Recent Activity</h2></div><button class="text-link danger-link" id="clearHistory" type="button" data-i18n="history.clear">Clear history</button></div><div class="table-wrap"><table><thead><tr><th data-i18n="table.website">WEBSITE</th><th data-i18n="table.type">TYPE</th><th data-i18n="table.pages">PAGES</th><th data-i18n="table.status">STATUS</th><th data-i18n="table.date">DATE</th><th data-i18n="table.actions">OPTIONS</th></tr></thead><tbody id="historyRows"></tbody></table><div class="loading-state" id="historyLoading" role="status" hidden=""><span class="loading-spinner" aria-hidden="true"></span><span data-i18n="history.loading">Loading history…</span></div><div class="empty-state" id="historyEmpty" hidden=""><span class="empty-icon"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"></circle><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"></path></svg></span><strong data-i18n="history.emptyTitle">No downloads yet</strong><p data-i18n="history.emptyText">Your saved websites will appear here.</p><button class="primary-button compact-button" type="button" data-view="new" data-i18n="history.emptyAction">Start a download</button></div></div></section></section>
+      <section class="view-panel secondary-view" id="historyView" data-panel="history" hidden><div class="page-heading"><div><p class="eyebrow" data-i18n="history.eyebrow">YOUR LIBRARY</p><h1 data-i18n="history.title">Download history</h1><p class="subtitle" data-i18n="history.subtitle">A record of the websites you’ve added to your archive.</p></div><button class="secondary-button" type="button" data-view="new"><span>＋</span><span data-i18n="history.new">New download</span></button></div><section class="card history-card"><div class="section-heading"><div class="heading-left"><span class="heading-icon"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></span><h2 data-i18n="activity.title">Recent Activity</h2></div><button class="text-link danger-link" id="clearHistory" type="button" data-i18n="history.clear">Clear history</button></div><div class="table-wrap"><table><thead><tr><th data-i18n="table.website">WEBSITE</th><th data-i18n="table.type">TYPE</th><th data-i18n="table.pages">PAGES</th><th data-i18n="table.status">STATUS</th><th data-i18n="table.date">DATE</th><th data-i18n="table.actions">OPTIONS</th></tr></thead><tbody id="historyRows"></tbody></table><div class="loading-state" id="historyLoading" role="status" hidden><span class="loading-spinner" aria-hidden="true"></span><span data-i18n="history.loading">Loading history…</span></div><div class="empty-state" id="historyEmpty" hidden><span class="empty-icon"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg></span><strong data-i18n="history.emptyTitle">No downloads yet</strong><p data-i18n="history.emptyText">Your saved websites will appear here.</p><button class="primary-button compact-button" type="button" data-view="new" data-i18n="history.emptyAction">Start a download</button></div></div></section></section>
 
-      <section class="view-panel secondary-view" id="settingsView" data-panel="settings" hidden=""><div class="page-heading"><div><p class="eyebrow" data-i18n="settings.eyebrow">MAKE IT YOURS</p><h1 data-i18n="settings.title">Settings</h1><p class="subtitle" data-i18n="settings.subtitle">Choose the defaults for your next archive.</p></div></div><section class="card settings-card"><div class="settings-section"><div class="settings-section-title"><span class="heading-icon"><svg viewBox="0 0 24 24"><path d="M4 5h16M4 12h10M4 19h6"></path><circle cx="18" cy="12" r="3"></circle></svg></span><div><h2 data-i18n="settings.crawlTitle">Crawl defaults</h2><p data-i18n="settings.crawlDesc">These values prefill your download form.</p></div></div><div class="settings-grid"><label><span data-i18n="settings.depth">Default depth</span><select id="settingDepth"><option value="1" data-i18n="form.depthOne">This page only</option><option value="2" data-i18n="form.depthTwo">2 levels</option><option value="3" data-i18n="form.depthThree">3 levels</option><option value="5" data-i18n="form.depthFive">5 levels</option></select></label><label><span data-i18n="form.maxPages">MAX PAGES</span><input id="settingPages" type="number" min="1" max="500" value="30"></label><label><span data-i18n="settings.concurrency">Concurrent downloads</span><input id="settingConcurrency" type="number" min="1" max="12" value="6"></label><label><span data-i18n="settings.delay">Delay between requests (ms)</span><input id="settingDelay" type="number" min="0" max="10000" value="0"></label><label><span data-i18n="settings.timeout">Request timeout (ms)</span><input id="settingTimeout" type="number" min="1000" max="120000" value="30000"></label><label><span data-i18n="settings.scrollDelay">Scroll delay for lazy load (ms)</span><input id="settingScrollDelay" type="number" min="0" max="5000" value="150"></label></div></div><div class="settings-section assets-settings"><div class="settings-section-title"><span class="heading-icon"><svg viewBox="0 0 24 24"><path d="M4 5h16v14H4zM4 9h16M8 7h.01M11 7h.01"></path></svg></span><div><h2 data-i18n="settings.assetsTitle">Assets to include</h2><p data-i18n="settings.assetsDesc">Choose what to include by default.</p></div></div><div class="settings-checks"><label><input type="checkbox" id="settingCss"><span>CSS</span></label><label><input type="checkbox" id="settingJs"><span>JavaScript</span></label><label><input type="checkbox" id="settingImages"><span data-i18n="assets.images">Images</span></label><label><input type="checkbox" id="settingFonts"><span data-i18n="assets.fonts">Fonts</span></label><label><input type="checkbox" id="settingVideo"><span data-i18n="assets.video">Video</span></label><label><input type="checkbox" id="settingAudio"><span data-i18n="assets.audio">Audio</span></label></div><div class="settings-extras"><label><input type="checkbox" id="settingCrossOrigin"><span data-i18n="settings.crossOrigin">Cross-origin / CDN assets</span></label><label><input type="checkbox" id="settingLazyLoad"><span data-i18n="settings.lazyLoad">Scroll to trigger lazy loading</span></label><label><input type="checkbox" id="settingStripAnalytics"><span data-i18n="settings.stripAnalytics">Strip analytics and tracking scripts</span></label><label><input type="checkbox" id="settingCaptureRequests"><span data-i18n="settings.captureRequests">Capture runtime network requests</span></label><label><input type="checkbox" id="settingFetchInterceptor"><span data-i18n="settings.fetchInterceptor">Inject fetch interceptor for offline references</span></label></div></div><div class="settings-footer"><p id="settingsNotice" role="status" aria-live="polite"><span id="settingsNoticeText" data-i18n="settings.saved">Settings are saved on this device.</span></p><button class="primary-button compact-button" id="saveSettings" type="button" data-i18n="settings.save">Save settings</button></div></section></section>
+      <section class="view-panel secondary-view" id="settingsView" data-panel="settings" hidden><div class="page-heading"><div><p class="eyebrow" data-i18n="settings.eyebrow">MAKE IT YOURS</p><h1 data-i18n="settings.title">Settings</h1><p class="subtitle" data-i18n="settings.subtitle">Choose the defaults for your next archive.</p></div></div><section class="card settings-card"><div class="settings-section"><div class="settings-section-title"><span class="heading-icon"><svg viewBox="0 0 24 24"><path d="M4 5h16M4 12h10M4 19h6"/><circle cx="18" cy="12" r="3"/></svg></span><div><h2 data-i18n="settings.crawlTitle">Crawl defaults</h2><p data-i18n="settings.crawlDesc">These values prefill your download form.</p></div></div><div class="settings-grid"><label><span data-i18n="settings.depth">Default depth</span><select id="settingDepth"><option value="1" data-i18n="form.depthOne">This page only</option><option value="2" data-i18n="form.depthTwo">2 levels</option><option value="3" data-i18n="form.depthThree">3 levels</option><option value="5" data-i18n="form.depthFive">5 levels</option></select></label><label><span data-i18n="form.maxPages">Max pages</span><input id="settingPages" type="number" min="1" max="500" value="30"></label><label><span data-i18n="settings.concurrency">Concurrent downloads</span><input id="settingConcurrency" type="number" min="1" max="12" value="6"></label><label><span data-i18n="settings.delay">Delay between requests (ms)</span><input id="settingDelay" type="number" min="0" max="10000" value="0"></label><label><span data-i18n="settings.timeout">Request timeout (ms)</span><input id="settingTimeout" type="number" min="1000" max="120000" value="30000"></label><label><span data-i18n="settings.scrollDelay">Scroll delay for lazy load (ms)</span><input id="settingScrollDelay" type="number" min="0" max="5000" value="150"></label></div></div><div class="settings-section assets-settings"><div class="settings-section-title"><span class="heading-icon"><svg viewBox="0 0 24 24"><path d="M4 5h16v14H4zM4 9h16M8 7h.01M11 7h.01"/></svg></span><div><h2 data-i18n="settings.assetsTitle">Assets to include</h2><p data-i18n="settings.assetsDesc">Choose what to include by default.</p></div></div><div class="settings-checks"><label><input type="checkbox" id="settingCss"><span>CSS</span></label><label><input type="checkbox" id="settingJs"><span>JavaScript</span></label><label><input type="checkbox" id="settingImages"><span data-i18n="assets.images">Images</span></label><label><input type="checkbox" id="settingFonts"><span data-i18n="assets.fonts">Fonts</span></label><label><input type="checkbox" id="settingVideo"><span data-i18n="assets.video">Videos</span></label><label><input type="checkbox" id="settingAudio"><span data-i18n="assets.audio">Audio</span></label></div><div class="settings-extras"><label><input type="checkbox" id="settingCrossOrigin"><span data-i18n="settings.crossOrigin">Cross-origin / CDN assets</span></label><label><input type="checkbox" id="settingLazyLoad"><span data-i18n="settings.lazyLoad">Scroll to trigger lazy loading</span></label><label><input type="checkbox" id="settingStripAnalytics"><span data-i18n="settings.stripAnalytics">Strip analytics and tracking scripts</span></label><label><input type="checkbox" id="settingCaptureRequests"><span data-i18n="settings.captureRequests">Capture runtime network requests</span></label><label><input type="checkbox" id="settingFetchInterceptor"><span data-i18n="settings.fetchInterceptor">Inject fetch interceptor for offline references</span></label></div></div><div class="settings-footer"><p id="settingsNotice" role="status" aria-live="polite"><span id="settingsNoticeText" data-i18n="settings.saved">Settings are saved on this device.</span></p><button class="primary-button compact-button" id="saveSettings" type="button" data-i18n="settings.save">Save settings</button></div></section></section>
 
-      <section class="view-panel secondary-view" id="helpView" data-panel="help" hidden=""><div class="page-heading"><div><p class="eyebrow" data-i18n="help.eyebrow">HERE TO HELP</p><h1 data-i18n="help.title">A little more about SiteSaver</h1><p class="subtitle" data-i18n="help.subtitle">Keep a useful copy of the web, ready when you are.</p></div></div><section class="card help-card"><div class="help-intro"><div class="help-symbol"><svg viewBox="0 0 24 24"><path d="M12 3v11m0 0 4-4m-4 4-4-4M5 15v4a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-4"></path></svg></div><div><h2 data-i18n="help.aboutTitle">Your website archive, made simple</h2><p data-i18n="help.aboutText">SiteSaver is designed to help you keep a portable copy of the websites you love for offline reading, learning, and reference.</p></div></div><div class="notice-panel"><span class="notice-dot"></span><p data-i18n="help.prototypeNote">This dashboard is a front-end preview. Capturing live websites and creating ZIP archives requires a connected capture service or browser extension.</p></div><h3 data-i18n="help.featuresTitle">Designed for better archives</h3><ul class="feature-list"><li><span>✓</span><span data-i18n="help.featureOne">Organize website requests with crawl depth and page limits.</span></li><li><span>✓</span><span data-i18n="help.featureTwo">Choose which asset types to include in your archive.</span></li><li><span>✓</span><span data-i18n="help.featureThree">Keep a history of your recent archive requests.</span></li><li><span>✓</span><span data-i18n="help.featureFour">Your settings and history stay in your personal app storage.</span></li></ul><button class="primary-button compact-button" type="button" data-view="new"><span data-i18n="help.cta">Create a download request</span><span aria-hidden="true">→</span></button><button class="secondary-button help-feature-link" type="button" data-view="feature" data-i18n="feature.open">Make a request</button></section></section>
-      <section class="view-panel secondary-view" id="toolsView" data-panel="tools" hidden=""><div class="page-heading"><div><p class="eyebrow" data-i18n="tools.eyebrow">CAPTURE WORKSPACE</p><h1 data-i18n="tools.title">Capture Tools</h1><p class="subtitle" data-i18n="tools.subtitle">Set up a capture or explore the tools planned for SiteSaver.</p></div></div><div class="tool-grid">
-        <article class="card tool-card"><span class="tool-icon"><svg viewBox="0 0 24 24"><path d="M6 3h9l4 4v14H6zM14 3v5h5M9 13h7M9 17h7"></path></svg></span><div><h2 data-i18n="tools.page">Page Capture</h2><p data-i18n="tools.pageDesc">Set up a single-page archive request.</p></div><span class="status-label status-config" data-i18n="tools.setupStatus">Setup available</span><button class="secondary-button" type="button" data-view="new" data-tool="page" data-i18n="tools.configure">Configure</button><small class="tool-note" data-i18n="tools.notConnected">Capture service is not connected; this saves a request only.</small></article>
-        <article class="card tool-card"><span class="tool-icon"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"></circle><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"></path></svg></span><div><h2 data-i18n="tools.crawl">Site Crawl</h2><p data-i18n="tools.crawlDesc">Choose crawl depth, page limit, and assets.</p></div><span class="status-label status-config" data-i18n="tools.setupStatus">Setup available</span><button class="secondary-button" type="button" data-view="new" data-tool="crawl" data-i18n="tools.configure">Configure</button><small class="tool-note" data-i18n="tools.notConnected">Capture service is not connected; this saves a request only.</small></article>
-        <article class="card tool-card"><span class="tool-icon"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"></rect><circle cx="12" cy="12" r="3"></circle><path d="m7 5 1-2h8l1 2"></path></svg></span><div><h2 data-i18n="tools.screenshot">Screenshot</h2><p data-i18n="tools.screenshotDesc">Create a full-page image of a website.</p></div><span class="status-label status-unavailable" data-i18n="tools.comingSoon">Coming soon</span><button class="secondary-button" type="button" disabled="" data-i18n="tools.unavailable">Unavailable</button></article>
-        <article class="card tool-card"><span class="tool-icon"><svg viewBox="0 0 24 24"><path d="M6 3h9l4 4v14H6zM14 3v5h5M9 13h7M9 17h7"></path></svg></span><div><h2 data-i18n="tools.pdf">PDF Export</h2><p data-i18n="tools.pdfDesc">Prepare a printer-friendly copy.</p></div><span class="status-label status-unavailable" data-i18n="tools.comingSoon">Coming soon</span><button class="secondary-button" type="button" disabled="" data-i18n="tools.unavailable">Unavailable</button></article>
-        <article class="card tool-card"><span class="tool-icon"><svg viewBox="0 0 24 24"><path d="M4 5h16v14H4zM4 9h16M8 7h.01M11 7h.01"></path></svg></span><div><h2 data-i18n="tools.assets">Asset Selector</h2><p data-i18n="tools.assetsDesc">Choose the asset types for future requests.</p></div><span class="status-label status-config" data-i18n="tools.settingsAvailable">Settings available</span><button class="secondary-button" type="button" data-view="settings" data-i18n="tools.openSettings">Open settings</button></article>
-        <article class="card tool-card"><span class="tool-icon"><svg viewBox="0 0 24 24"><path d="M4 5h16M4 12h10M4 19h6"></path><circle cx="18" cy="12" r="3"></circle></svg></span><div><h2 data-i18n="tools.rules">Capture Rules</h2><p data-i18n="tools.rulesDesc">Advanced include and exclude patterns.</p></div><span class="status-label status-unavailable" data-i18n="tools.comingSoon">Coming soon</span><button class="secondary-button" type="button" disabled="" data-i18n="tools.unavailable">Unavailable</button></article>
-        <article class="card tool-card"><span class="tool-icon"><svg viewBox="0 0 24 24"><path d="M3 5h18v14H3zM3 10h18"></path><path d="m10 13 5 2-5 2z"></path></svg></span><div><h2 data-i18n="tools.preview">Capture Preview</h2><p data-i18n="tools.previewDesc">Review pages and assets before capture.</p></div><span class="status-label status-unavailable" data-i18n="tools.comingSoon">Coming soon</span><button class="secondary-button" type="button" disabled="" data-i18n="tools.unavailable">Unavailable</button></article>
+      <section class="view-panel secondary-view" id="helpView" data-panel="help" hidden><div class="page-heading"><div><p class="eyebrow" data-i18n="help.eyebrow">HERE TO HELP</p><h1 data-i18n="help.title">A little more about SiteSaver</h1><p class="subtitle" data-i18n="help.subtitle">Keep a useful copy of the web, ready when you are.</p></div></div><section class="card help-card"><div class="help-intro"><div class="help-symbol"><svg viewBox="0 0 24 24"><path d="M12 3v11m0 0 4-4m-4 4-4-4M5 15v4a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-4"/></svg></div><div><h2 data-i18n="help.aboutTitle">Your website archive, made simple</h2><p data-i18n="help.aboutText">SiteSaver is designed to help you keep a portable copy of the websites you love for offline reading, learning, and reference.</p></div></div><div class="notice-panel"><span class="notice-dot"></span><p data-i18n="help.prototypeNote">This dashboard is a front-end preview. Capturing live websites and creating ZIP archives requires a connected capture service or browser extension.</p></div><h3 data-i18n="help.featuresTitle">Designed for better archives</h3><ul class="feature-list"><li><span>✓</span><span data-i18n="help.featureOne">Organize website requests with crawl depth and page limits.</span></li><li><span>✓</span><span data-i18n="help.featureTwo">Choose which asset types to include in your archive.</span></li><li><span>✓</span><span data-i18n="help.featureThree">Keep a history of your recent archive requests.</span></li><li><span>✓</span><span data-i18n="help.featureFour">Your settings and history stay in your personal app storage.</span></li></ul><button class="primary-button compact-button" type="button" data-view="new"><span data-i18n="help.cta">Create a download request</span><span aria-hidden="true">→</span></button><button class="secondary-button help-feature-link" type="button" data-view="feature" data-i18n="feature.open">Make a request</button></section></section>
+      <section class="view-panel secondary-view" id="toolsView" data-panel="tools" hidden><div class="page-heading"><div><p class="eyebrow" data-i18n="tools.eyebrow">CAPTURE WORKSPACE</p><h1 data-i18n="tools.title">Capture Tools</h1><p class="subtitle" data-i18n="tools.subtitle">Set up a capture or explore the tools planned for SiteSaver.</p></div></div><div class="tool-grid">
+        <article class="card tool-card"><span class="tool-icon"><svg viewBox="0 0 24 24"><path d="M6 3h9l4 4v14H6zM14 3v5h5M9 13h7M9 17h7"/></svg></span><div><h2 data-i18n="tools.page">Page Capture</h2><p data-i18n="tools.pageDesc">Set up a single-page archive request.</p></div><span class="status-label status-config" data-i18n="tools.setupStatus">Setup available</span><button class="secondary-button" type="button" data-view="new" data-tool="page" data-i18n="tools.configure">Configure</button><small class="tool-note" data-i18n="tools.notConnected">Capture service is not connected; this saves a request only.</small></article>
+        <article class="card tool-card"><span class="tool-icon"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg></span><div><h2 data-i18n="tools.crawl">Site Crawl</h2><p data-i18n="tools.crawlDesc">Choose crawl depth, page limit, and assets.</p></div><span class="status-label status-config" data-i18n="tools.setupStatus">Setup available</span><button class="secondary-button" type="button" data-view="new" data-tool="crawl" data-i18n="tools.configure">Configure</button><small class="tool-note" data-i18n="tools.notConnected">Capture service is not connected; this saves a request only.</small></article>
+        <article class="card tool-card"><span class="tool-icon"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="12" cy="12" r="3"/><path d="m7 5 1-2h8l1 2"/></svg></span><div><h2 data-i18n="tools.screenshot">Screenshot</h2><p data-i18n="tools.screenshotDesc">Create a full-page image of a website.</p></div><span class="status-label status-unavailable" data-i18n="tools.comingSoon">Coming soon</span><button class="secondary-button" type="button" disabled data-i18n="tools.unavailable">Unavailable</button></article>
+        <article class="card tool-card"><span class="tool-icon"><svg viewBox="0 0 24 24"><path d="M6 3h9l4 4v14H6zM14 3v5h5M9 13h7M9 17h7"/></svg></span><div><h2 data-i18n="tools.pdf">PDF Export</h2><p data-i18n="tools.pdfDesc">Prepare a printer-friendly copy.</p></div><span class="status-label status-unavailable" data-i18n="tools.comingSoon">Coming soon</span><button class="secondary-button" type="button" disabled data-i18n="tools.unavailable">Unavailable</button></article>
+        <article class="card tool-card"><span class="tool-icon"><svg viewBox="0 0 24 24"><path d="M4 5h16v14H4zM4 9h16M8 7h.01M11 7h.01"/></svg></span><div><h2 data-i18n="tools.assets">Asset Selector</h2><p data-i18n="tools.assetsDesc">Choose the asset types for future requests.</p></div><span class="status-label status-config" data-i18n="tools.settingsAvailable">Settings available</span><button class="secondary-button" type="button" data-view="settings" data-i18n="tools.openSettings">Open settings</button></article>
+        <article class="card tool-card"><span class="tool-icon"><svg viewBox="0 0 24 24"><path d="M4 5h16M4 12h10M4 19h6"/><circle cx="18" cy="12" r="3"/></svg></span><div><h2 data-i18n="tools.rules">Capture Rules</h2><p data-i18n="tools.rulesDesc">Advanced include and exclude patterns.</p></div><span class="status-label status-unavailable" data-i18n="tools.comingSoon">Coming soon</span><button class="secondary-button" type="button" disabled data-i18n="tools.unavailable">Unavailable</button></article>
+        <article class="card tool-card"><span class="tool-icon"><svg viewBox="0 0 24 24"><path d="M3 5h18v14H3zM3 10h18"/><path d="m10 13 5 2-5 2z"/></svg></span><div><h2 data-i18n="tools.preview">Capture Preview</h2><p data-i18n="tools.previewDesc">Review pages and assets before capture.</p></div><span class="status-label status-unavailable" data-i18n="tools.comingSoon">Coming soon</span><button class="secondary-button" type="button" disabled data-i18n="tools.unavailable">Unavailable</button></article>
       </div></section>
 
-      <section class="view-panel secondary-view" id="offlineView" data-panel="offline" hidden=""><div class="page-heading"><div><p class="eyebrow" data-i18n="offline.eyebrow">OPTIONAL ON-DEVICE TOOLS</p><h1 data-i18n="offline.title">Offline AI</h1><p class="subtitle" data-i18n="offline.subtitle">Explore model availability for private, on-device help with saved pages.</p></div></div><section class="card offline-card"><div class="offline-card-head"><span class="offline-large-icon"><svg viewBox="0 0 24 24"><path d="M12 3v3m0 12v3M3 12h3m12 0h3M5.6 5.6l2.1 2.1m8.6 8.6 2.1 2.1m0-12.8-2.1 2.1m-8.6 8.6-2.1 2.1"></path><circle cx="12" cy="12" r="4"></circle></svg></span><div><span class="status-label status-unavailable" data-i18n="offline.unavailable">No models installed</span><h2 data-i18n="offline.noVerified">No verified, compatible model downloads are available here yet.</h2></div></div><p data-i18n="offline.verifyNote">We only list models after availability, device compatibility, and license information are verified. Nothing here is currently offered as a download.</p><div class="offline-facts"><div><small data-i18n="offline.storageLabel">Storage used</small><strong data-i18n="offline.storageUnknown">Unavailable</strong></div><div><small data-i18n="offline.modelStatus">Model status</small><strong data-i18n="offline.noneInstalled">No model installed</strong></div><div><small data-i18n="offline.runMode">Run location</small><strong data-i18n="offline.notAvailable">Not available</strong></div></div><div class="offline-actions"><button type="button" class="primary-button compact-button" disabled="" data-i18n="offline.downloadModel">Download model</button><button type="button" class="secondary-button" disabled="" data-i18n="offline.summarize">Summarize saved page</button><button type="button" class="secondary-button" disabled="" data-i18n="offline.ask">Ask about a capture</button><button type="button" class="secondary-button" disabled="" data-i18n="offline.search">Search saved pages</button></div><p class="small-note" data-i18n="offline.localNote">Local processing is only available after a compatible model is installed and verified.</p></section></section>
+      <section class="view-panel secondary-view" id="offlineView" data-panel="offline" hidden><div class="page-heading"><div><p class="eyebrow" data-i18n="offline.eyebrow">OPTIONAL ON-DEVICE TOOLS</p><h1 data-i18n="offline.title">Offline AI</h1><p class="subtitle" data-i18n="offline.subtitle">Explore model availability for private, on-device help with saved pages.</p></div></div><section class="card offline-card"><div class="offline-card-head"><span class="offline-large-icon"><svg viewBox="0 0 24 24"><path d="M12 3v3m0 12v3M3 12h3m12 0h3M5.6 5.6l2.1 2.1m8.6 8.6 2.1 2.1m0-12.8-2.1 2.1m-8.6 8.6-2.1 2.1"/><circle cx="12" cy="12" r="4"/></svg></span><div><span class="status-label status-unavailable" data-i18n="offline.unavailable">No models installed</span><h2 data-i18n="offline.noVerified">No verified, compatible model downloads are available here yet.</h2></div></div><p data-i18n="offline.verifyNote">We only list models after availability, device compatibility, and license information are verified. Nothing here is currently offered as a download.</p><div class="offline-facts"><div><small data-i18n="offline.storageLabel">Storage used</small><strong data-i18n="offline.storageUnknown">Unavailable</strong></div><div><small data-i18n="offline.modelStatus">Model status</small><strong data-i18n="offline.noneInstalled">No model installed</strong></div><div><small data-i18n="offline.runMode">Run location</small><strong data-i18n="offline.notAvailable">Not available</strong></div></div><div class="offline-actions"><button type="button" class="primary-button compact-button" disabled data-i18n="offline.downloadModel">Download model</button><button type="button" class="secondary-button" disabled data-i18n="offline.summarize">Summarize saved page</button><button type="button" class="secondary-button" disabled data-i18n="offline.ask">Ask about a capture</button><button type="button" class="secondary-button" disabled data-i18n="offline.search">Search saved pages</button></div><p class="small-note" data-i18n="offline.localNote">Local processing is only available after a compatible model is installed and verified.</p></section></section>
 
-      <section class="view-panel secondary-view" id="featureView" data-panel="feature" hidden=""><div class="page-heading"><div><p class="eyebrow" data-i18n="feature.eyebrow">YOUR IDEAS MATTER</p><h1 data-i18n="feature.title">Request for miniapps.ai</h1><p class="subtitle" data-i18n="feature.subtitle">Share what you’d like to see in a future version of SiteSaver.</p></div></div><section class="card feature-form-card"><div class="notice-panel"><span class="notice-dot"></span><p data-i18n="feature.disclaimer">This is a feature request form only. It does not mean miniapps.ai has approved or implemented these features.</p></div><form id="featureForm"><label class="field-label" for="featureMessage" data-i18n="feature.messageLabel">YOUR REQUEST</label><textarea id="featureMessage" name="message" rows="4" maxlength="1000" placeholder="Tell us what would help you most" data-i18n-placeholder="feature.messagePlaceholder"></textarea><fieldset class="request-options"><legend class="field-label" data-i18n="feature.categoryLabel">WHAT WOULD YOU LIKE?</legend><label><input type="checkbox" name="categories" value="offlineAI"><span data-i18n="feature.offlineAI">Free offline AI models</span></label><label><input type="checkbox" name="categories" value="captureTools"><span data-i18n="feature.captureTools">Website capture tools</span></label><label><input type="checkbox" name="categories" value="modules"><span data-i18n="feature.moreModules">More capture modules</span></label></fieldset><p class="privacy-note" data-i18n="feature.privacy">Privacy: this request is saved only in your SiteSaver app storage on this device. It is not sent to miniapps.ai.</p><button class="primary-button compact-button" type="submit" id="submitFeature"><span data-i18n="feature.submit">Submit request</span><span aria-hidden="true">→</span></button><p class="form-notice" id="featureNotice" role="status" aria-live="polite" hidden=""></p></form></section></section>
+      <section class="view-panel secondary-view" id="featureView" data-panel="feature" hidden><div class="page-heading"><div><p class="eyebrow" data-i18n="feature.eyebrow">YOUR IDEAS MATTER</p><h1 data-i18n="feature.title">Request for miniapps.ai</h1><p class="subtitle" data-i18n="feature.subtitle">Share what you’d like to see in a future version of SiteSaver.</p></div></div><section class="card feature-form-card"><div class="notice-panel"><span class="notice-dot"></span><p data-i18n="feature.disclaimer">This is a feature request form only. It does not mean miniapps.ai has approved or implemented these features.</p></div><form id="featureForm"><label class="field-label" for="featureMessage" data-i18n="feature.messageLabel">YOUR REQUEST</label><textarea id="featureMessage" name="message" rows="4" maxlength="1000" placeholder="Tell us what would help you most" data-i18n-placeholder="feature.messagePlaceholder"></textarea><fieldset class="request-options"><legend class="field-label" data-i18n="feature.categoryLabel">WHAT WOULD YOU LIKE?</legend><label><input type="checkbox" name="categories" value="offlineAI"><span data-i18n="feature.offlineAI">Free offline AI models</span></label><label><input type="checkbox" name="categories" value="captureTools"><span data-i18n="feature.captureTools">Website capture tools</span></label><label><input type="checkbox" name="categories" value="modules"><span data-i18n="feature.moreModules">More capture modules</span></label></fieldset><p class="privacy-note" data-i18n="feature.privacy">Privacy: this request is saved only in your SiteSaver app storage on this device. It is not sent to miniapps.ai.</p><button class="primary-button compact-button" type="submit" id="submitFeature"><span data-i18n="feature.submit">Submit request</span><span aria-hidden="true">→</span></button><p class="form-notice" id="featureNotice" role="status" aria-live="polite" hidden></p></form></section></section>
 
-      <section class="view-panel secondary-view" id="publishView" data-panel="publish" hidden="">
-        <div class="page-heading"><div><p class="eyebrow" data-i18n="publish.eyebrow">REPOSITORY WORKSPACE</p><h1 data-i18n="publish.title">Publish &amp; Inspect</h1><p class="subtitle" data-i18n="publish.subtitle">Commit selected project files, launch GitHub Pages, and inspect public web assets.</p></div><a class="github-profile-link" href="https://github.com/onegayunicorn" target="_blank" rel="noopener noreferrer" aria-label="GitHub profile onegayunicorn"><span class="github-emblem" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M9 19c-4.3 1.4-4.3-2.5-6-3m12 6v-3.9a3.4 3.4 0 0 0-.9-2.7c3-.3 6.1-1.5 6.1-6.7a5.2 5.2 0 0 0-1.4-3.6 4.8 4.8 0 0 0-.1-3.6S17.5.7 15 2.8a13.3 13.3 0 0 0-7 0C5.5.7 4.3 1.5 4.3 1.5a4.8 4.8 0 0 0-.1 3.6 5.2 5.2 0 0 0-1.4 3.6c0 5.2 3.1 6.4 6.1 6.7a3.4 3.4 0 0 0-.9 2.7V22"></path></svg></span><span><strong>onegayunicorn</strong><small data-i18n="publish.githubTag">GitHub profile</small></span><span aria-hidden="true">↗</span></a></div>
+      <section class="view-panel secondary-view" id="publishView" data-panel="publish" hidden>
+        <div class="page-heading"><div><p class="eyebrow" data-i18n="publish.eyebrow">REPOSITORY WORKSPACE</p><h1 data-i18n="publish.title">Publish &amp; Inspect</h1><p class="subtitle" data-i18n="publish.subtitle">Commit selected project files, launch GitHub Pages, and inspect public web assets.</p></div><a class="github-profile-link" href="https://github.com/onegayunicorn" target="_blank" rel="noopener noreferrer" aria-label="GitHub profile onegayunicorn"><span class="github-emblem" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M9 19c-4.3 1.4-4.3-2.5-6-3m12 6v-3.9a3.4 3.4 0 0 0-.9-2.7c3-.3 6.1-1.5 6.1-6.7a5.2 5.2 0 0 0-1.4-3.6 4.8 4.8 0 0 0-.1-3.6S17.5.7 15 2.8a13.3 13.3 0 0 0-7 0C5.5.7 4.3 1.5 4.3 1.5a4.8 4.8 0 0 0-.1 3.6 5.2 5.2 0 0 0-1.4 3.6c0 5.2 3.1 6.4 6.1 6.7a3.4 3.4 0 0 0-.9 2.7V22"/></svg></span><span><strong>onegayunicorn</strong><small data-i18n="publish.githubTag">GitHub profile</small></span><span aria-hidden="true">↗</span></a></div>
         <div class="publish-grid">
-          <section class="card publish-card"><div class="section-heading"><div class="heading-left"><span class="heading-icon"><svg viewBox="0 0 24 24"><path d="M4 19V5a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v14M2 19h20M8 7h8M8 11h8M8 15h5"></path></svg></span><h2 data-i18n="publish.githubTitle">GitHub commit</h2></div><span class="status-label status-unavailable" id="githubConnectionStatus" data-i18n="publish.disconnected">Not connected</span></div>
+          <section class="card publish-card"><div class="section-heading"><div class="heading-left"><span class="heading-icon"><svg viewBox="0 0 24 24"><path d="M4 19V5a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v14M2 19h20M8 7h8M8 11h8M8 15h5"/></svg></span><h2 data-i18n="publish.githubTitle">GitHub commit</h2></div><span class="status-label status-unavailable" id="githubConnectionStatus" data-i18n="publish.disconnected">Not connected</span></div>
             <p class="publish-copy" data-i18n="publish.githubDescription">Choose project files or a folder, then commit them together to a repository you can write to.</p>
             <div class="security-note" role="note"><strong data-i18n="publish.tokenWarningTitle">Token safety</strong><span data-i18n="publish.tokenWarning">Use a fine-grained token with Contents access for this repository. It stays in memory only and is cleared when you reload.</span></div>
             <label class="field-label" for="githubToken" data-i18n="publish.tokenLabel">GITHUB TOKEN</label><div class="publish-input-row"><input id="githubToken" type="password" autocomplete="off" spellcheck="false" placeholder="github_pat_…" data-i18n-placeholder="publish.tokenPlaceholder"><button class="secondary-button" type="button" id="clearGithubToken" data-i18n="publish.clearToken">Clear</button></div>
             <div class="publish-fields"><label><span data-i18n="publish.ownerLabel">Owner</span><input id="githubOwner" value="onegayunicorn" autocomplete="off"></label><label><span data-i18n="publish.repoLabel">Repository</span><input id="githubRepo" value="SiteSaver" autocomplete="off" placeholder="SiteSaver" data-i18n-placeholder="publish.repoPlaceholder"></label></div>
             <div class="publish-fields"><label><span data-i18n="publish.branchLabel">Branch</span><input id="githubBranch" value="main" autocomplete="off"></label><label><span data-i18n="publish.commitLabel">Commit message</span><input id="githubCommitMessage" maxlength="120" placeholder="Publish SiteSaver dashboard" data-i18n-placeholder="publish.defaultCommit"></label></div>
-            <div class="github-actions"><button class="secondary-button" type="button" id="githubConnect" data-i18n="publish.verifyButton">Verify token &amp; repository</button><label class="secondary-button file-picker" for="githubFiles" data-i18n="publish.chooseFiles">Choose files</label><input id="githubFiles" type="file" multiple="" hidden=""><label class="secondary-button file-picker" for="githubFolder" data-i18n="publish.chooseFolder">Choose folder</label><input id="githubFolder" type="file" webkitdirectory="" multiple="" hidden=""></div>
-            <p class="file-selection" id="githubFileSummary" data-i18n="publish.noFiles">No files selected.</p><button class="primary-button compact-button" type="button" id="pushAppFiles" disabled="" data-i18n="publish.pushAppButton">Push app files to repo</button><button class="secondary-button" type="button" id="githubCommit" disabled="" data-i18n="publish.commitButton">Commit selected files</button><p class="operation-status" id="githubStatus" role="status" aria-live="polite" data-i18n="publish.githubIdle">Verify access, then choose files to publish.</p>
+            <div class="github-actions"><button class="secondary-button" type="button" id="githubConnect" data-i18n="publish.verifyButton">Verify token &amp; repository</button><label class="secondary-button file-picker" for="githubFiles" data-i18n="publish.chooseFiles">Choose files</label><input id="githubFiles" type="file" multiple hidden><label class="secondary-button file-picker" for="githubFolder" data-i18n="publish.chooseFolder">Choose folder</label><input id="githubFolder" type="file" webkitdirectory multiple hidden></div>
+            <p class="file-selection" id="githubFileSummary" data-i18n="publish.noFiles">No files selected.</p><button class="primary-button compact-button" type="button" id="pushAppFiles" disabled data-i18n="publish.pushAppButton">Push app files to repo</button><button class="secondary-button" type="button" id="githubCommit" disabled data-i18n="publish.commitButton">Commit selected files</button><p class="operation-status" id="githubStatus" role="status" aria-live="polite" data-i18n="publish.githubIdle">Verify access, then choose files to publish.</p>
             <details class="security-details"><summary data-i18n="publish.permissionSummary">What permissions does this need?</summary><p data-i18n="publish.permissionHelp">The token needs repository Contents read/write permission. Pages publishing may need Pages permission too. Never paste a token into a shared device.</p></details>
           </section>
-          <section class="card publish-card"><div class="section-heading"><div class="heading-left"><span class="heading-icon"><svg viewBox="0 0 24 24"><path d="M12 3v12m0 0 4-4m-4 4-4-4M4 17v3h16v-3"></path></svg></span><h2 data-i18n="publish.launchTitle">Launch site</h2></div></div><p class="publish-copy" data-i18n="publish.launchDescription">Enable GitHub Pages for the repository and selected branch. Pages must be available for the repository plan.</p><button class="secondary-button" type="button" id="launchPages" disabled="" data-i18n="publish.launchButton">Launch GitHub Pages</button><p class="operation-status" id="pagesStatus" role="status" aria-live="polite" data-i18n="publish.pagesIdle">Verify a repository before enabling Pages.</p><a id="pagesLink" class="result-link" href="#" target="_blank" rel="noopener noreferrer" hidden=""></a><hr class="publish-divider"><div class="section-heading install-heading"><div class="heading-left"><span class="heading-icon"><svg viewBox="0 0 24 24"><rect x="4" y="3" width="16" height="18" rx="2"></rect><path d="M12 7v8m0 0 3-3m-3 3-3-3M9 18h6"></path></svg></span><h2 data-i18n="publish.installTitle">Install dashboard</h2></div></div><p class="publish-copy" data-i18n="publish.installDescription">Install this dashboard as an app when your browser supports it. Installation does not make captures available offline.</p><button class="secondary-button" type="button" id="installApp" data-i18n="publish.installButton">Install web app</button><p class="operation-status" id="installStatus" role="status" aria-live="polite" data-i18n="publish.installIdle">Install availability depends on your browser and hosting context.</p></section>
-          <section class="card publish-card scraper-card"><div class="section-heading"><div class="heading-left"><span class="heading-icon"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"></circle><path d="m20 20-4-4M8 11h6m-3-3v6"></path></svg></span><h2 data-i18n="publish.scraperTitle">Runtime asset scraper</h2></div><span class="status-label status-config" data-i18n="publish.scraperBadge">Public resources only</span></div><p class="publish-copy" data-i18n="publish.scraperDescription">Fetch a public page or a direct .js, .css, .json, or webmanifest URL. Browser CORS rules may prevent access.</p><label class="field-label" for="scraperUrl" data-i18n="publish.scraperUrlLabel">PAGE OR RESOURCE URL</label><div class="scraper-input-row"><input id="scraperUrl" type="url" inputmode="url" placeholder="https://example.com" data-i18n-placeholder="publish.scraperPlaceholder"><button class="primary-button compact-button" type="button" id="runScraper" data-i18n="publish.scrapeButton">Inspect</button></div><div class="scraper-actions"><button class="secondary-button" type="button" id="exportScrape" disabled="" data-i18n="publish.exportScrape">Export fetched text as JSON</button><button class="secondary-button" type="button" id="clearScrape" data-i18n="publish.clearScrape">Clear results</button></div><p class="operation-status" id="scraperStatus" role="status" aria-live="polite" data-i18n="publish.scraperIdle">Nothing fetched yet.</p><div id="scraperResults" class="scraper-results" aria-live="polite"></div></section>
-          <section class="card publish-card audit-card"><div class="section-heading"><div class="heading-left"><span class="heading-icon"><svg viewBox="0 0 24 24"><path d="m9 12 2 2 4-4"></path><circle cx="12" cy="12" r="9"></circle><path d="M12 3v2m9 7h-2M5 12H3m9 9v-2"></path></svg></span><h2 data-i18n="publish.auditTitle">Page audit &amp; smoke tests</h2></div></div><p class="publish-copy" data-i18n="publish.auditDescription">Check view navigation, form labels, unique IDs, links, and core dashboard operations.</p><button class="secondary-button" type="button" id="runAudit" data-i18n="publish.auditButton">Run dashboard audit</button><div id="auditResults" class="audit-results" role="status" aria-live="polite" hidden=""></div></section>
+          <section class="card publish-card"><div class="section-heading"><div class="heading-left"><span class="heading-icon"><svg viewBox="0 0 24 24"><path d="M12 3v12m0 0 4-4m-4 4-4-4M4 17v3h16v-3"/></svg></span><h2 data-i18n="publish.launchTitle">Launch site</h2></div></div><p class="publish-copy" data-i18n="publish.launchDescription">Enable GitHub Pages for the repository and selected branch. Pages must be available for the repository plan.</p><button class="secondary-button" type="button" id="launchPages" disabled data-i18n="publish.launchButton">Launch GitHub Pages</button><p class="operation-status" id="pagesStatus" role="status" aria-live="polite" data-i18n="publish.pagesIdle">Verify a repository before enabling Pages.</p><a id="pagesLink" class="result-link" href="#" target="_blank" rel="noopener noreferrer" hidden></a><hr class="publish-divider"><div class="section-heading install-heading"><div class="heading-left"><span class="heading-icon"><svg viewBox="0 0 24 24"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M12 7v8m0 0 3-3m-3 3-3-3M9 18h6"/></svg></span><h2 data-i18n="publish.installTitle">Install dashboard</h2></div></div><p class="publish-copy" data-i18n="publish.installDescription">Install this dashboard as an app when your browser supports it. Installation does not make captures available offline.</p><button class="secondary-button" type="button" id="installApp" data-i18n="publish.installButton">Install web app</button><p class="operation-status" id="installStatus" role="status" aria-live="polite" data-i18n="publish.installIdle">Install availability depends on your browser and hosting context.</p></section>
+          <section class="card publish-card scraper-card"><div class="section-heading"><div class="heading-left"><span class="heading-icon"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4M8 11h6m-3-3v6"/></svg></span><h2 data-i18n="publish.scraperTitle">Runtime asset scraper</h2></div><span class="status-label status-config" data-i18n="publish.scraperBadge">Public resources only</span></div><p class="publish-copy" data-i18n="publish.scraperDescription">Fetch a public page or a direct .js, .css, .json, or webmanifest URL. Browser CORS rules may prevent access.</p><label class="field-label" for="scraperUrl" data-i18n="publish.scraperUrlLabel">PAGE OR RESOURCE URL</label><div class="scraper-input-row"><input id="scraperUrl" type="url" inputmode="url" placeholder="https://example.com" data-i18n-placeholder="publish.scraperPlaceholder"><button class="primary-button compact-button" type="button" id="runScraper" data-i18n="publish.scrapeButton">Inspect</button></div><div class="scraper-actions"><button class="secondary-button" type="button" id="exportScrape" disabled data-i18n="publish.exportScrape">Export fetched text as JSON</button><button class="secondary-button" type="button" id="clearScrape" data-i18n="publish.clearScrape">Clear results</button></div><p class="operation-status" id="scraperStatus" role="status" aria-live="polite" data-i18n="publish.scraperIdle">Nothing fetched yet.</p><div id="scraperResults" class="scraper-results" aria-live="polite"></div></section>
+          <section class="card publish-card audit-card"><div class="section-heading"><div class="heading-left"><span class="heading-icon"><svg viewBox="0 0 24 24"><path d="m9 12 2 2 4-4"/><circle cx="12" cy="12" r="9"/><path d="M12 3v2m9 7h-2M5 12H3m9 9v-2"/></svg></span><h2 data-i18n="publish.auditTitle">Page audit &amp; smoke tests</h2></div></div><p class="publish-copy" data-i18n="publish.auditDescription">Check view navigation, form labels, unique IDs, links, and core dashboard operations.</p><button class="secondary-button" type="button" id="runAudit" data-i18n="publish.auditButton">Run dashboard audit</button><div id="auditResults" class="audit-results" role="status" aria-live="polite" hidden></div></section>
         </div>
       </section>
 
       <footer class="page-footer"><span data-i18n="footer.caption">A calmer way to keep what matters on the web.</span><span><span class="footer-dot"></span><span data-i18n="footer.private">Your activity is private</span></span></footer>
     </main>
   </div>
-  <div class="toast" id="toast" role="status" aria-live="polite" hidden=""></div>
-  
-<script>
-(function() {
-  'use strict';
-
-  // Prevent double-initialization
-  if (window.__miniappPreviewInstrumented) return;
-  window.__miniappPreviewInstrumented = true;
-
-  var MAX_MESSAGE_LENGTH = 2000;
-  var MAX_MESSAGES_PER_ENTRY = 10;
-  var MAX_BUFFER_ENTRIES = 500;
-
-  function generateSessionId() {
-    try {
-      if (window.crypto && window.crypto.getRandomValues) {
-        var bytes = new Uint8Array(16);
-        window.crypto.getRandomValues(bytes);
-        var hex = '';
-        for (var i = 0; i < bytes.length; i++) {
-          var h = bytes[i].toString(16);
-          if (h.length === 1) h = '0' + h;
-          hex += h;
-        }
-        return hex;
-      }
-    } catch (e) {}
-    return String(Date.now()) + '-' + Math.random().toString(16).slice(2);
-  }
-
-  var sessionId = generateSessionId();
-  var seq = 0;
-  var buffer = [];
-  // Set when signalReady() fires; null until then. Ships in the backlog
-  // snapshot so the builder can tell a booted app from a dead shell.
-  var readyAt = null;
-
-  // Boot snapshot computed at backlog-request time: visible text volume and
-  // interactive element count are the hardened boot criteria (an app with a
-  // silent console but ~0 text and 0 interactive elements is a broken shell).
-  function computeSnapshot() {
-    try {
-      return {
-        bodyTextChars: (document.body ? document.body.innerText.trim().length : 0),
-        interactiveCount: document.querySelectorAll('button, a[href], input, select, textarea, [role="button"]').length,
-        readyAt: readyAt
-      };
-    } catch (e) {
-      return { bodyTextChars: 0, interactiveCount: 0, readyAt: readyAt };
-    }
-  }
-
-  function clampBuffer() {
-    if (buffer.length > MAX_BUFFER_ENTRIES) {
-      buffer.splice(0, buffer.length - MAX_BUFFER_ENTRIES);
-    }
-  }
-
-  // Helper to safely stringify and truncate messages
-  function safeStringify(val) {
-    if (val === null) return 'null';
-    if (val === undefined) return 'undefined';
-    if (typeof val === 'string') {
-      return val.length > MAX_MESSAGE_LENGTH
-        ? val.slice(0, MAX_MESSAGE_LENGTH) + '...'
-        : val;
-    }
-    if (typeof val === 'number' || typeof val === 'boolean') {
-      return String(val);
-    }
-    if (val instanceof Error) {
-      return val.stack || val.message || String(val);
-    }
-    try {
-      var str = JSON.stringify(val, null, 2);
-      return str.length > MAX_MESSAGE_LENGTH
-        ? str.slice(0, MAX_MESSAGE_LENGTH) + '...'
-        : str;
-    } catch (e) {
-      try {
-        return String(val);
-      } catch (e2) {
-        return '[Unserializable]';
-      }
-    }
-  }
-
-  function postToParent(payload, targetOrigin) {
-    if (!window.parent || window.parent === window) return;
-    try {
-      window.parent.postMessage(payload, targetOrigin || '*');
-    } catch (e) {
-      // Silently ignore postMessage errors
-    }
-  }
-
-  function record(level, messages, meta) {
-    seq += 1;
-    var entry = {
-      type: 'miniapp-console',
-      sessionId: sessionId,
-      seq: seq,
-      level: level,
-      messages: messages,
-      ts: Date.now()
-    };
-    if (meta && typeof meta === 'object') {
-      entry.meta = meta;
-    }
-    buffer.push(entry);
-    clampBuffer();
-    postToParent(entry, '*');
-  }
-
-  function recordArgs(level, args, meta) {
-    var messages = [];
-    var len = Math.min(args.length, MAX_MESSAGES_PER_ENTRY);
-    for (var i = 0; i < len; i++) {
-      messages.push(safeStringify(args[i]));
-    }
-    if (args.length > MAX_MESSAGES_PER_ENTRY) {
-      messages.push('... and ' + (args.length - MAX_MESSAGES_PER_ENTRY) + ' more');
-    }
-    record(level, messages, meta);
-  }
-
-  // Save original console methods
-  var origLog = console.log;
-  var origWarn = console.warn;
-  var origError = console.error;
-
-  // Override console methods
-  console.log = function() {
-    recordArgs('log', arguments);
-    return origLog.apply(console, arguments);
-  };
-
-  console.warn = function() {
-    recordArgs('warn', arguments);
-    return origWarn.apply(console, arguments);
-  };
-
-  console.error = function() {
-    recordArgs('error', arguments);
-    return origError.apply(console, arguments);
-  };
-
-  function formatResourceTarget(target) {
-    try {
-      if (!target) return null;
-      var tag = (target.tagName || '').toString().toLowerCase();
-      var url = '';
-      if (tag === 'script') url = target.src || '';
-      else if (tag === 'link') url = target.href || '';
-      else if (tag === 'img') url = target.src || '';
-      else if (tag === 'audio' || tag === 'video') url = target.src || '';
-      else url = target.src || target.href || '';
-      return { tag: tag || 'unknown', url: url || '' };
-    } catch (e) {
-      return null;
-    }
-  }
-
-  function onCaptureError(event) {
-    try {
-      // Resource load errors: event.target is the element that failed to load.
-      if (event && event.target && event.target !== window) {
-        var info = formatResourceTarget(event.target);
-        if (info) {
-          record(
-            'error',
-            ['Resource failed to load: ' + info.tag + ' ' + info.url],
-            { kind: 'resource-error', tag: info.tag, url: info.url }
-          );
-          return;
-        }
-      }
-
-      // Some browsers also deliver ErrorEvent objects here.
-      if (event && typeof event.message === 'string') {
-        var message = event.message || 'Unknown error';
-        var source = event.filename || '';
-        var line = event.lineno || 0;
-        var col = event.colno || 0;
-        var stack = event.error && event.error.stack ? event.error.stack : '';
-
-        var errorMsg = message;
-        if (source) {
-          errorMsg += ' at ' + source;
-          if (line) {
-            errorMsg += ':' + line;
-            if (col) errorMsg += ':' + col;
-          }
-        }
-        if (stack && errorMsg.indexOf(stack) === -1) {
-          errorMsg += '\n' + stack;
-        }
-
-        record('error', [errorMsg], {
-          kind: 'js-error-event',
-          filename: source,
-          lineno: line,
-          colno: col
-        });
-      }
-    } catch (e) {
-      // ignore
-    }
-  }
-
-  // Capture resource load errors (and some JS errors) in capture phase.
-  window.addEventListener('error', onCaptureError, true);
-
-  // Capture unhandled promise rejections
-  window.addEventListener('unhandledrejection', function(event) {
-    var reason = event.reason;
-    var message = 'Unhandled Promise Rejection: ';
-
-    if (reason instanceof Error) {
-      message += reason.stack || reason.message || String(reason);
-    } else {
-      message += safeStringify(reason);
-    }
-
-    record('error', [message], { kind: 'unhandledrejection' });
-  });
-
-  // Capture CSP violations when supported (JS-only)
-  try {
-    document.addEventListener('securitypolicyviolation', function(event) {
-      try {
-        var violated = event.violatedDirective || event.effectiveDirective || '';
-        var blocked = event.blockedURI || '';
-        var srcFile = event.sourceFile || '';
-        var line = event.lineNumber || 0;
-        var col = event.columnNumber || 0;
-        var sample = event.sample || '';
-        var msg = 'CSP Violation: ' + violated;
-        if (blocked) msg += ' blocked=' + blocked;
-        if (srcFile) {
-          msg += ' at ' + srcFile;
-          if (line) {
-            msg += ':' + line;
-            if (col) msg += ':' + col;
-          }
-        }
-        if (sample) msg += ' sample=' + sample;
-
-        record('error', [msg], {
-          kind: 'csp-violation',
-          violatedDirective: violated,
-          blockedURI: blocked,
-          sourceFile: srcFile,
-          lineNumber: line,
-          columnNumber: col,
-          disposition: event.disposition || ''
-        });
-      } catch (e) {}
-    });
-  } catch (e) {}
-
-  // Worker / SharedWorker error capture (best-effort)
-  function attachWorkerListeners(workerLike, scriptUrl, workerKind) {
-    if (!workerLike || !workerLike.addEventListener) return;
-    try {
-      workerLike.addEventListener('error', function(ev) {
-        try {
-          var msg = ev && ev.message ? String(ev.message) : 'Worker error';
-          var file = ev && ev.filename ? String(ev.filename) : '';
-          var line = ev && ev.lineno ? Number(ev.lineno) : 0;
-          var col = ev && ev.colno ? Number(ev.colno) : 0;
-          var stack = ev && ev.error && ev.error.stack ? String(ev.error.stack) : '';
-
-          var combined = msg;
-          if (file) {
-            combined += ' at ' + file;
-            if (line) {
-              combined += ':' + line;
-              if (col) combined += ':' + col;
-            }
-          }
-          if (stack && combined.indexOf(stack) === -1) {
-            combined += '\n' + stack;
-          }
-
-          record('error', [combined], {
-            kind: 'worker-error',
-            workerKind: workerKind,
-            scriptUrl: scriptUrl || ''
-          });
-        } catch (e) {}
-      });
-
-      workerLike.addEventListener('messageerror', function() {
-        record('error', ['Worker messageerror'], {
-          kind: 'worker-messageerror',
-          workerKind: workerKind,
-          scriptUrl: scriptUrl || ''
-        });
-      });
-    } catch (e) {}
-  }
-
-  var patchedWorkers = { worker: false, sharedworker: false };
-
-  function patchWorkerConstructor(name) {
-    try {
-      if (name === 'Worker' && patchedWorkers.worker) return;
-      if (name === 'SharedWorker' && patchedWorkers.sharedworker) return;
-
-      var Original = window[name];
-      if (typeof Original !== 'function') return;
-
-      function Patched(scriptURL, options) {
-        var instance = new Original(scriptURL, options);
-        try {
-          if (name === 'SharedWorker') {
-            attachWorkerListeners(instance, scriptURL, 'sharedworker');
-            if (instance.port) {
-              attachWorkerListeners(instance.port, scriptURL, 'sharedworker-port');
-            }
-          } else {
-            attachWorkerListeners(instance, scriptURL, 'worker');
-          }
-        } catch (e) {}
-        return instance;
-      }
-
-      Patched.prototype = Original.prototype;
-      try {
-        Object.setPrototypeOf(Patched, Original);
-      } catch (e) {}
-
-      window[name] = Patched;
-
-      if (name === 'Worker') patchedWorkers.worker = true;
-      if (name === 'SharedWorker') patchedWorkers.sharedworker = true;
-    } catch (e) {}
-  }
-
-  patchWorkerConstructor('Worker');
-  patchWorkerConstructor('SharedWorker');
-
-  // Handle screenshot requests from parent
-  var html2canvasPromise = null;
-
-  function ensureHtml2Canvas() {
-    if (typeof html2canvas === 'function') {
-      return Promise.resolve(html2canvas);
-    }
-    if (html2canvasPromise) return html2canvasPromise;
-
-    html2canvasPromise = new Promise(function(resolve, reject) {
-      try {
-        var script = document.createElement('script');
-        script.src = 'https://cdn.jsdelivr.net/npm/html2canvas@1.4.1/dist/html2canvas.min.js';
-        script.async = true;
-        script.onload = function() {
-          if (typeof html2canvas === 'function') {
-            resolve(html2canvas);
-          } else {
-            reject(new Error('html2canvas loaded but not available'));
-          }
-        };
-        script.onerror = function() {
-          reject(new Error('Failed to load html2canvas'));
-        };
-        (document.head || document.documentElement || document.body).appendChild(script);
-      } catch (e) {
-        reject(e);
-      }
-    });
-
-    return html2canvasPromise;
-  }
-
-  window.addEventListener('message', function(event) {
-    // Only respond to parent window
-    if (event.source !== window.parent) return;
-
-    if (event.data && event.data.type === 'miniapp-parent-request-backlog') {
-      try {
-        postToParent({
-          type: 'miniapp-console-backlog',
-          sessionId: sessionId,
-          lastSeq: seq,
-          entries: buffer.slice(0),
-          snapshot: computeSnapshot(),
-          ts: Date.now()
-        }, event.origin || '*');
-      } catch (e) {}
-      return;
-    }
-
-    if (!event.data || event.data.type !== 'request-miniapp-screenshot') return;
-
-    // Check if html2canvas is available
-    // Capture screenshot
-    ensureHtml2Canvas()
-      .then(function() {
-        return html2canvas(document.body, {
-          useCORS: true,
-          allowTaint: true,
-          scale: window.devicePixelRatio || 1,
-          logging: false,
-          backgroundColor: null
-        });
-      })
-      .then(function(canvas) {
-        var dataUrl = canvas.toDataURL('image/png');
-        try {
-          event.source.postMessage({
-            type: 'miniapp-screenshot',
-            imageDataUrl: dataUrl,
-            ts: Date.now()
-          }, event.origin || '*');
-        } catch (e) {
-          try {
-            event.source.postMessage({
-              type: 'miniapp-screenshot-error',
-              error: 'Failed to send screenshot: ' + String(e)
-            }, event.origin || '*');
-          } catch (e2) {}
-        }
-      })
-      .catch(function(err) {
-        try {
-          event.source.postMessage({
-            type: 'miniapp-screenshot-error',
-            error: String(err)
-          }, event.origin || '*');
-        } catch (e) {}
-      });
-  });
-
-  // Signal that the preview is ready
-  function signalReady() {
-    try {
-      readyAt = Math.round(performance.now());
-    } catch (e) {}
-    if (!window.parent || window.parent === window) return;
-    try {
-      window.parent.postMessage({
-        type: 'miniapp-preview-ready',
-        sessionId: sessionId,
-        ts: Date.now()
-      }, '*');
-    } catch (e) {}
-  }
-
-  // Signal ready on DOMContentLoaded or immediately if already loaded
-  if (document.readyState === 'loading') {
-    document.addEventListener('DOMContentLoaded', signalReady);
-  } else {
-    // DOM already loaded, signal ready after a small delay to ensure scripts have run
-    setTimeout(signalReady, 100);
-  }
-})();
-</script><script src="https://miniapps.ai/sdk/miniapps-ai-v1.js"></script><script src="https://miniapps.ai/sdk/miniapp-i18n-v1.js"></script><script type="module" src="main.js"></script>
-
-</body></html>
+  <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+  <script type="module" src="main.js"></script>
+</body>
+</html>
