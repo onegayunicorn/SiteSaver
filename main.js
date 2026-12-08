@@ -1,7 +1,19 @@
 import { initPublish } from './publish.js';
 
-document.addEventListener('DOMContentLoaded', () => {
-  const t = (key, values) => window.miniappI18n?.t(key, values) ?? key;
+let fallbackCatalog = {};
+const catalogPromise = fetch(new URL('./locales/en.json', import.meta.url), { cache: 'no-store' })
+  .then((response) => response.ok ? response.json() : {})
+  .catch(() => ({}));
+
+document.addEventListener('DOMContentLoaded', async () => {
+  fallbackCatalog = await catalogPromise;
+  const t = (key, values = {}) => {
+    const translated = window.miniappI18n?.t(key, values);
+    if (translated && translated !== key) return translated;
+    const fallback = key.split('.').reduce((value, part) => value && value[part], fallbackCatalog);
+    if (typeof fallback !== 'string') return translated || key;
+    return fallback.replace(/\{([^}]+)\}/g, (_, name) => String(values[name] ?? `{${name}}`));
+  };
   const HISTORY_KEY = 'sitesaver-history-v1';
   const SETTINGS_KEY = 'sitesaver-settings-v1';
   const FEATURE_KEY = 'sitesaver-feature-requests-v1';
@@ -15,6 +27,33 @@ document.addEventListener('DOMContentLoaded', () => {
   let history = [];
   let settings = { ...DEFAULTS };
   let toastTimer;
+  const browserDb = new Promise((resolve, reject) => {
+    if (!window.indexedDB) { reject(new Error('Browser storage unavailable')); return; }
+    try {
+      const request = window.indexedDB.open('sitesaver-dashboard', 1);
+      request.onupgradeneeded = () => {
+        if (!request.result.objectStoreNames.contains('values')) request.result.createObjectStore('values');
+      };
+      request.onsuccess = () => resolve(request.result);
+      request.onerror = () => reject(request.error || new Error('Browser storage unavailable'));
+    } catch (error) { reject(error); }
+  });
+  const browserGet = async (key) => {
+    const db = await browserDb;
+    return new Promise((resolve, reject) => {
+      const request = db.transaction('values', 'readonly').objectStore('values').get(key);
+      request.onsuccess = () => resolve(request.result ?? null);
+      request.onerror = () => reject(request.error || new Error('Browser storage unavailable'));
+    });
+  };
+  const browserSet = async (key, value) => {
+    const db = await browserDb;
+    return new Promise((resolve, reject) => {
+      const request = db.transaction('values', 'readwrite').objectStore('values').put(value, key);
+      request.onsuccess = () => resolve(true);
+      request.onerror = () => reject(request.error || new Error('Browser storage unavailable'));
+    });
+  };
 
   const byId = (id) => document.getElementById(id);
   const urlInput = byId('siteUrl');
@@ -32,21 +71,21 @@ document.addEventListener('DOMContentLoaded', () => {
 
   const safeRead = async (key) => {
     try {
-      if (!window.miniappsAI?.storage?.getItem) return null;
+      if (!window.miniappsAI?.storage?.getItem) return await browserGet(key);
       return await window.miniappsAI.storage.getItem(key);
     } catch (error) {
-      showToast(t('messages.storageReadError'));
-      return null;
+      try { return await browserGet(key); }
+      catch (fallbackError) { showToast(t('messages.storageReadError')); return null; }
     }
   };
   const safeWrite = async (key, value, options = undefined) => {
     try {
-      if (!window.miniappsAI?.storage?.setItem) throw new Error('Storage unavailable');
+      if (!window.miniappsAI?.storage?.setItem) return await browserSet(key, JSON.stringify(value));
       await window.miniappsAI.storage.setItem(key, JSON.stringify(value), options);
       return true;
     } catch (error) {
-      showToast(t('messages.storageWriteError'));
-      return false;
+      try { return await browserSet(key, JSON.stringify(value)); }
+      catch (fallbackError) { showToast(t('messages.storageWriteError')); return false; }
     }
   };
   const parseStored = (raw, fallback) => {
@@ -269,7 +308,13 @@ document.addEventListener('DOMContentLoaded', () => {
   byId('themeToggle').addEventListener('click', async () => {
     const enabled = document.documentElement.dataset.theme !== 'dark';
     document.documentElement.dataset.theme = enabled ? 'dark' : 'light';
-    try { await window.miniappsAI?.storage?.setItem(THEME_KEY, enabled ? 'dark' : 'light'); } catch (error) { showToast(t('messages.themeError')); }
+    try {
+      if (window.miniappsAI?.storage?.setItem) await window.miniappsAI.storage.setItem(THEME_KEY, enabled ? 'dark' : 'light');
+      else await browserSet(THEME_KEY, enabled ? 'dark' : 'light');
+    } catch (error) {
+      try { await browserSet(THEME_KEY, enabled ? 'dark' : 'light'); }
+      catch (fallbackError) { showToast(t('messages.themeError')); }
+    }
   });
   byId('saveSettings').addEventListener('click', async () => {
     settings = readSettingsForm();
