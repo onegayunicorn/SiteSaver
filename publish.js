@@ -1,7 +1,7 @@
 export function initPublish({ t, showToast }) {
   const byId = (id) => document.getElementById(id);
   const state = { token: '', repoReady: false, files: [], resources: [], installPrompt: null, pushingAppFiles: false, committing: false };
-  const appFilePaths = ['index.html', 'styles.css', 'packageforge.css', 'main.js', 'publish.js', 'capture.js', 'offline-ai.js', 'packageforge.js', 'app.webmanifest', 'sitesaver-icon.svg', 'locales/en.json', 'miniapp.i18n.json'];
+  const appFilePaths = ['index.html', 'styles.css', 'packageforge.css', 'developer-lab.css', 'main.js', 'publish.js', 'capture.js', 'offline-ai.js', 'packageforge.js', 'developer-lab.js', 'README.md', 'app.webmanifest', 'sitesaver-icon.svg', 'locales/en.json', 'miniapp.i18n.json'];
   const githubStatus = byId('githubStatus');
   const pagesStatus = byId('pagesStatus');
   const scraperStatus = byId('scraperStatus');
@@ -187,7 +187,7 @@ export function initPublish({ t, showToast }) {
         }
         if (path === 'main.js') {
           const source = await blob.text();
-          if (!source.includes("'./capture.js'") || !source.includes("'./offline-ai.js'") || !source.includes("'./packageforge.js'")) throw new Error(t('publish.pushModulesMissing'));
+          if (!source.includes("'./capture.js'") || !source.includes("'./offline-ai.js'") || !source.includes("'./packageforge.js'") || !source.includes("'./developer-lab.js'")) throw new Error(t('publish.pushModulesMissing'));
         }
         const fileName = path.split('/').pop();
         entries.push({ path, file: new File([blob], fileName, { type: blob.type || 'application/octet-stream' }) });
@@ -460,10 +460,12 @@ export function initPublish({ t, showToast }) {
     const untitled = panels.filter((panel) => !panel.querySelector('h1,h2'));
     const structuralPass = duplicates.length === 0 && brokenNav.length === 0 && unlabeled.length === 0 && untitled.length === 0;
     results.push({ pass: structuralPass, text: t('publish.testDom', { panels: panels.length, duplicateIds: duplicates.length, brokenNav: brokenNav.length, unlabeled: unlabeled.length, untitled: untitled.length }) });
-    const requiredControls = ['downloadForm', 'siteUrl', 'maxPages', 'formNotice', 'offlineModel', 'offlineInstall', 'offlinePrompt', 'offlineAsk', 'runScraper', 'exportScrape', 'runAudit', 'packageForgeForm', 'forgeScrapeUrl', 'forgeScrapeMode', 'forgeScrapeConsent', 'forgeStartScrape', 'forgeClearScrape', 'forgeDownloadManifest', 'forgeDownloadText', 'forgeCopyManifest', 'forgeScrapeResults', 'forgeScrapeLog'];
+    const requiredControls = ['downloadForm', 'siteUrl', 'maxPages', 'formNotice', 'offlineModel', 'offlineInstall', 'offlinePrompt', 'offlineAsk', 'runScraper', 'exportScrape', 'runAudit', 'packageForgeForm', 'forgeScrapeUrl', 'forgeScrapeMode', 'forgeFetchMode', 'forgeProxySettings', 'forgeProxyEndpoint', 'forgeProxyConsent', 'forgeScrapeConsent', 'forgeStartScrape', 'forgeClearScrape', 'forgeDownloadManifest', 'forgeDownloadText', 'forgeCopyManifest', 'forgeScrapeResults', 'forgeScrapeLog', 'captureRulesForm', 'captureIncludeRule', 'captureExcludeRule', 'capturePreviewFrame', 'qwenTerminalForm', 'qwenTerminalInput', 'sovereignTerminalForm', 'sovereignTerminalInput', 'sovereignRepoRefresh', 'sovereignReportDownload'];
     const missingControls = requiredControls.filter((id) => !byId(id));
     results.push({ pass: missingControls.length === 0 && panels.length >= 9, text: t('publish.testCapabilities', { missing: missingControls.length ? missingControls.join(', ') : t('publish.noneMissing'), views: panels.length }) });
-    const appShell = Boolean(document.querySelector('script[type="module"][src="main.js"],script[type="module"][src="./main.js"]') && document.querySelector('link[rel="stylesheet"][href="styles.css"],link[rel="stylesheet"][href="./styles.css"]') && document.querySelector('link[rel="stylesheet"][href="packageforge.css"],link[rel="stylesheet"][href="./packageforge.css"]') && document.querySelector('[data-panel="packageforge"]'));
+    const captureActions = ['png', 'print', 'rules', 'preview'].filter((action) => !document.querySelector(`[data-capture-action="${action}"]`));
+    results.push({ pass: captureActions.length === 0, text: t('publish.testCaptureTools', { missing: captureActions.length ? captureActions.join(', ') : t('publish.noneMissing') }) });
+    const appShell = Boolean(document.querySelector('script[type="module"][src="main.js"],script[type="module"][src="./main.js"]') && document.querySelector('link[rel="stylesheet"][href="styles.css"],link[rel="stylesheet"][href="./styles.css"]') && document.querySelector('link[rel="stylesheet"][href="packageforge.css"],link[rel="stylesheet"][href="./packageforge.css"]') && document.querySelector('link[rel="stylesheet"][href="developer-lab.css"],link[rel="stylesheet"][href="./developer-lab.css"]') && document.querySelector('[data-panel="packageforge"]') && document.querySelector('[data-panel="developerlab"]'));
     results.push({ pass: appShell, text: t('publish.testAppShell') });
     const viewNav = Array.from(document.querySelectorAll('.nav-item[data-view]'));
     let navigationFailures = 0;

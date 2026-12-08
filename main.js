@@ -2,6 +2,7 @@ import { initPublish } from './publish.js';
 import { initCapture } from './capture.js';
 import { initOfflineAI } from './offline-ai.js';
 import { initPackageForgeScraper } from './packageforge.js';
+import { initDeveloperLab } from './developer-lab.js';
 
 let fallbackCatalog = {};
 const catalogPromise = fetch(new URL('./locales/en.json', import.meta.url), { cache: 'no-store' })
@@ -344,6 +345,8 @@ document.addEventListener('DOMContentLoaded', async () => {
   });
   initCapture({
     t,
+    read: safeRead,
+    write: safeWrite,
     onCaptured: async (item) => {
       history.unshift(item);
       history = history.slice(0, 80);
@@ -354,6 +357,7 @@ document.addEventListener('DOMContentLoaded', async () => {
   });
   initOfflineAI({ t, read: safeRead, write: safeWrite });
   initPackageForgeScraper({ t });
+  initDeveloperLab({ t });
   byId('featureForm').addEventListener('submit', async (event) => {
     event.preventDefault();
     const featureForm = event.currentTarget;

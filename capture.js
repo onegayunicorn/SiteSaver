@@ -81,13 +81,134 @@ const fetchPage = async (url, origin, timeout, t) => {
   } finally { clearTimeout(timer); }
 };
 
-export function initCapture({ t, onCaptured }) {
+export function initCapture({ t, onCaptured, read, write }) {
   const form = document.getElementById('downloadForm');
   const notice = document.getElementById('formNotice');
   const button = document.getElementById('downloadSubmit');
   const label = document.getElementById('downloadSubmitLabel');
   const progress = document.getElementById('downloadProgress');
-  const activeDownloads = new Map();
+  const RULES_KEY = 'sitesaver-capture-rules-v1';
+  const includeInput = document.getElementById('captureIncludeRule');
+  const excludeInput = document.getElementById('captureExcludeRule');
+  const rulesStatus = document.getElementById('captureRulesStatus');
+  const workbenchStatus = document.getElementById('captureWorkbenchStatus');
+  const previewWrap = document.getElementById('capturePreviewWrap');
+  const previewFrame = document.getElementById('capturePreviewFrame');
+  let lastArchive = '';
+  let lastPages = [];
+  let rules = { include: '', exclude: '' };
+  const safeReadRules = async () => {
+    if (!read) return;
+    try {
+      const raw = await read(RULES_KEY);
+      const saved = raw ? JSON.parse(raw) : {};
+      rules = { include: String(saved.include || ''), exclude: String(saved.exclude || '') };
+      if (includeInput) includeInput.value = rules.include;
+      if (excludeInput) excludeInput.value = rules.exclude;
+    } catch (error) { if (rulesStatus) rulesStatus.textContent = t('tools.rulesLoadError'); }
+  };
+  safeReadRules();
+  document.getElementById('captureRulesForm')?.addEventListener('submit', async (event) => {
+    event.preventDefault();
+    const next = { include: includeInput.value.trim().slice(0, 180), exclude: excludeInput.value.trim().slice(0, 180) };
+    rules = next;
+    const saved = write ? await write(RULES_KEY, rules) : false;
+    rulesStatus.textContent = saved ? t('tools.rulesSaved') : t('tools.rulesSaveError');
+  });
+  const setWorkbenchMessage = (message) => { if (workbenchStatus) workbenchStatus.textContent = message; };
+  const downloadBlob = (blob, filename) => {
+    const url = URL.createObjectURL(blob);
+    const anchor = document.createElement('a');
+    anchor.href = url;
+    anchor.download = filename;
+    document.body.append(anchor);
+    anchor.click();
+    anchor.remove();
+    setTimeout(() => URL.revokeObjectURL(url), 30000);
+  };
+  const openArchivePreview = () => {
+    if (!lastArchive) { setWorkbenchMessage(t('tools.captureFirst')); return; }
+    previewWrap.hidden = false;
+    previewFrame.srcdoc = lastArchive;
+    previewWrap.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+  };
+  const makeTextSnapshot = () => {
+    if (!lastPages.length) { setWorkbenchMessage(t('tools.captureFirst')); return; }
+    try {
+      const canvas = document.createElement('canvas');
+      const width = 1200;
+      const padding = 64;
+      const font = '22px system-ui, sans-serif';
+      const probe = canvas.getContext('2d');
+      if (!probe) throw new Error('Canvas is unavailable.');
+      probe.font = font;
+      const lines = [];
+      const wrap = (text, limit) => {
+        let line = '';
+        String(text || '').split(/\s+/).forEach((word) => {
+          const candidate = line ? `${line} ${word}` : word;
+          if (probe.measureText(candidate).width > limit && line) { lines.push(line); line = word; }
+          else line = candidate;
+        });
+        if (line) lines.push(line);
+      };
+      lastPages.forEach((page, index) => {
+        lines.push(`${index + 1}. ${page.title}`);
+        lines.push(page.url);
+        wrap(page.text.slice(0, 7000), width - padding * 2);
+        lines.push('');
+      });
+      const height = Math.min(7000, Math.max(640, 190 + lines.length * 32));
+      canvas.width = width;
+      canvas.height = height;
+      const ctx = canvas.getContext('2d');
+      ctx.fillStyle = '#f5f7fb'; ctx.fillRect(0, 0, width, height);
+      ctx.fillStyle = '#17233a'; ctx.fillRect(0, 0, width, 124);
+      ctx.fillStyle = '#75dce8'; ctx.font = '700 24px system-ui, sans-serif';
+      ctx.fillText(t('tools.snapshotHeader'), padding, 48);
+      ctx.fillStyle = '#ffffff'; ctx.font = '700 34px system-ui, sans-serif';
+      ctx.fillText(t('tools.snapshotPages', { count: lastPages.length }), padding, 96);
+      ctx.fillStyle = '#26354d'; ctx.font = font;
+      let y = 174;
+      for (const line of lines) {
+        if (y > height - 40) break;
+        ctx.fillText(line.slice(0, 160), padding, y);
+        y += 32;
+      }
+      canvas.toBlob((blob) => {
+        if (!blob) { setWorkbenchMessage(t('tools.pngError')); return; }
+        downloadBlob(blob, 'sitesaver-text-snapshot.png');
+        setWorkbenchMessage(t('tools.pngReady'));
+      }, 'image/png');
+    } catch (error) { setWorkbenchMessage(t('tools.pngError')); }
+  };
+  const openPrintWindow = (popup) => {
+    if (!lastArchive) { popup?.close(); setWorkbenchMessage(t('tools.captureFirst')); return; }
+    if (!popup) { setWorkbenchMessage(t('tools.printBlocked')); return; }
+    try {
+      popup.document.open();
+      popup.document.write(lastArchive);
+      popup.document.close();
+      setWorkbenchMessage(t('tools.printHint'));
+      setTimeout(() => { try { popup.focus(); popup.print(); } catch (error) { setWorkbenchMessage(t('tools.printBlocked')); } }, 500);
+    } catch (error) { popup.close(); setWorkbenchMessage(t('tools.printBlocked')); }
+  };
+  document.addEventListener('click', (event) => {
+    const button = event.target.closest('[data-capture-action]');
+    if (!button) return;
+    const action = button.dataset.captureAction;
+    if (action === 'rules') {
+      document.getElementById('captureRulesForm')?.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      includeInput?.focus({ preventScroll: true });
+    } else if (action === 'preview') openArchivePreview();
+    else if (action === 'closePreview') previewWrap.hidden = true;
+    else if (action === 'png') makeTextSnapshot();
+    else if (action === 'print') {
+      const popup = window.open('', '_blank');
+      if (popup) popup.opener = null;
+      openPrintWindow(popup);
+    }
+  });
   const setNotice = (message, error = false) => {
     notice.textContent = message;
     notice.className = error ? 'form-notice error' : 'form-notice';
@@ -145,7 +266,12 @@ export function initCapture({ t, onCaptured }) {
           const collected = pages.reduce((sum, item) => sum + item.text.length, 0);
           if (collected > totalCap) throw new Error(t('capture.archiveLimit'));
           if (next.depth < depth && pages.length + queue.length < maxRequested) {
-            page.links.forEach((url) => { if (!seen.has(url) && queue.length + pages.length < maxRequested) queue.push({ url, depth: next.depth + 1 }); });
+            page.links.forEach((url) => {
+              const candidate = url.toLowerCase();
+              const included = !rules.include || candidate.includes(rules.include.toLowerCase());
+              const excluded = rules.exclude && candidate.includes(rules.exclude.toLowerCase());
+              if (!seen.has(url) && included && !excluded && queue.length + pages.length < maxRequested) queue.push({ url, depth: next.depth + 1 });
+            });
           }
           if (delay && queue.length && pages.length < maxRequested) await new Promise((resolve) => setTimeout(resolve, delay));
         } catch (error) {
@@ -155,6 +281,9 @@ export function initCapture({ t, onCaptured }) {
       if (!pages.length) throw new Error(t('capture.noPages'));
       const archive = makeOfflineHtml(pages);
       if (new Blob([archive]).size > totalCap) throw new Error(t('capture.archiveLimit'));
+      lastArchive = archive;
+      lastPages = pages;
+      if (previewWrap && !previewWrap.hidden) previewFrame.srcdoc = archive;
       await saveArchive(id, archive);
       const record = { id, url: start.href, pages: pages.length, depth: String(depth), assets: [], status: 'completed', created: new Date().toISOString(), completedAt: new Date().toISOString(), archiveId: id };
       await onCaptured(record);
@@ -176,5 +305,5 @@ export function initCapture({ t, onCaptured }) {
       progress.textContent = '';
     }
   });
-  return { downloadSaved, get activeCount() { return activeDownloads.size; } };
+  return { downloadSaved };
 }

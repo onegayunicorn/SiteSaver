@@ -25,6 +25,16 @@ function normalizeUrl(raw) {
   return url;
 }
 
+function normalizeProxyEndpoint(raw) {
+  let endpoint;
+  try { endpoint = new URL(raw.trim(), globalThis.location.origin); }
+  catch (error) { throw new Error('packageForge.proxyEndpointInvalid'); }
+  if (endpoint.origin !== globalThis.location.origin || endpoint.username || endpoint.password || endpoint.search || endpoint.hash) {
+    throw new Error('packageForge.proxyEndpointInvalid');
+  }
+  return endpoint;
+}
+
 async function readBounded(response) {
   const declared = Number(response.headers.get('content-length') || 0);
   if (declared > MAX_BYTES) throw new Error('packageForge.responseLimit');
@@ -100,6 +110,10 @@ export function initPackageForgeScraper({ t }) {
   const form = document.getElementById('packageForgeForm');
   const urlInput = document.getElementById('forgeScrapeUrl');
   const modeInput = document.getElementById('forgeScrapeMode');
+  const fetchMode = document.getElementById('forgeFetchMode');
+  const proxySettings = document.getElementById('forgeProxySettings');
+  const proxyEndpointInput = document.getElementById('forgeProxyEndpoint');
+  const proxyConsent = document.getElementById('forgeProxyConsent');
   const consent = document.getElementById('forgeScrapeConsent');
   const startButton = document.getElementById('forgeStartScrape');
   const status = document.getElementById('forgeScrapeStatus');
@@ -108,6 +122,11 @@ export function initPackageForgeScraper({ t }) {
   const downloadManifest = document.getElementById('forgeDownloadManifest');
   const downloadText = document.getElementById('forgeDownloadText');
   const copyManifest = document.getElementById('forgeCopyManifest');
+  fetchMode.addEventListener('change', () => {
+    const enabled = fetchMode.value === 'proxy';
+    proxySettings.hidden = !enabled;
+    if (!enabled) proxyConsent.checked = false;
+  });
   let currentManifest = null;
   let currentText = '';
 
@@ -170,6 +189,23 @@ export function initPackageForgeScraper({ t }) {
       urlInput.focus();
       return;
     }
+    const useProxy = fetchMode.value === 'proxy';
+    let proxyEndpoint = null;
+    if (useProxy) {
+      if (!proxyConsent.checked) {
+        setStatus(t('packageForge.proxyConsentRequired'), 'error');
+        addLog(t('packageForge.proxyConsentRequired'), 'error');
+        proxyConsent.focus();
+        return;
+      }
+      try { proxyEndpoint = normalizeProxyEndpoint(proxyEndpointInput.value); }
+      catch (error) {
+        setStatus(t(error.message || 'packageForge.proxyEndpointInvalid'), 'error');
+        addLog(t(error.message || 'packageForge.proxyEndpointInvalid'), 'error');
+        proxyEndpointInput.focus();
+        return;
+      }
+    }
     const controller = new AbortController();
     const timer = setTimeout(() => controller.abort(), TIMEOUT_MS);
     startButton.disabled = true;
@@ -177,13 +213,16 @@ export function initPackageForgeScraper({ t }) {
     setStatus(t('packageForge.fetching'), 'busy');
     addLog(t('packageForge.requestStarted', { host: target.hostname }), 'info');
     try {
-      const response = await fetch(target.href, { method: 'GET', mode: 'cors', credentials: 'omit', redirect: 'error', cache: 'no-store', signal: controller.signal, headers: { Accept: 'text/html,application/xhtml+xml,text/plain;q=0.8' } });
+      const requestUrl = useProxy ? new URL(proxyEndpoint.href) : new URL(target.href);
+      if (useProxy) requestUrl.searchParams.set('url', target.href);
+      const response = await fetch(requestUrl.href, { method: 'GET', mode: useProxy ? 'same-origin' : 'cors', credentials: 'omit', redirect: 'error', cache: 'no-store', signal: controller.signal, headers: { Accept: 'text/html,application/xhtml+xml,text/plain;q=0.8' } });
       if (!response.ok) throw new Error(t('packageForge.httpError', { status: response.status }));
       const contentType = (response.headers.get('content-type') || '').toLowerCase();
       if (contentType && !/(text\/html|application\/xhtml\+xml|text\/plain)/.test(contentType)) throw new Error(t('packageForge.notHtml'));
       const source = await readBounded(response);
       const mode = modeInput.value;
-      const page = extractPage(source, response.url || target.href, mode);
+      const sourceUrl = useProxy ? target.href : response.url || target.href;
+      const page = extractPage(source, sourceUrl, mode);
       let hash = '';
       try {
         const hashBuffer = await globalThis.crypto?.subtle?.digest('SHA-256', new TextEncoder().encode(source));
@@ -194,16 +233,16 @@ export function initPackageForgeScraper({ t }) {
       const manifest = {
         schemaVersion: '1.0',
         kind: 'packageforge.source-manifest',
-        source: { jobId, url: response.url || target.href, retrievedAt: createdAt, contentSha256: hash || null, mode },
+        source: { jobId, url: sourceUrl, retrievedAt: createdAt, contentSha256: hash || null, mode, fetchMethod: useProxy ? 'trusted-same-origin-proxy' : 'direct' },
         page: { title: page.title, description: page.description, canonicalUrl: page.canonical, text: page.text, headings: page.headings, links: page.links },
-        policy: { userAuthorizationConfirmed: true, browserCorsRequired: true, robotsCheckedByTool: false },
+        policy: { userAuthorizationConfirmed: true, trustedProxyConfirmed: useProxy, browserCorsRequired: !useProxy, robotsCheckedByTool: false },
         limits: { maximumResponseBytes: MAX_BYTES, serverBuildPerformed: false }
       };
       renderResult(page, manifest);
       setStatus(t('packageForge.success'), 'success');
       addLog(t('packageForge.successLog', { title: page.title }), 'success');
     } catch (error) {
-      let message = t('packageForge.corsError');
+      let message = useProxy ? t('packageForge.proxyError') : t('packageForge.corsError');
       if (error.name === 'AbortError') message = t('packageForge.timeout');
       else if (error.message?.startsWith('packageForge.')) message = t(error.message);
       else if (error.message?.startsWith('HTTP ')) message = error.message;
@@ -222,6 +261,9 @@ export function initPackageForgeScraper({ t }) {
     clearResult();
     urlInput.value = '';
     consent.checked = false;
+    proxyConsent.checked = false;
+    fetchMode.value = 'direct';
+    proxySettings.hidden = true;
     setStatus(t('packageForge.idle'), 'idle');
     log.replaceChildren();
     addLog(t('packageForge.logReady'), 'info');
