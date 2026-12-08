@@ -1,7 +1,7 @@
 export function initPublish({ t, showToast }) {
   const byId = (id) => document.getElementById(id);
   const state = { token: '', repoReady: false, files: [], resources: [], installPrompt: null, pushingAppFiles: false, committing: false };
-  const appFilePaths = ['index.html', 'styles.css', 'main.js', 'publish.js', 'app.webmanifest', 'sitesaver-icon.svg', 'locales/en.json', 'miniapp.i18n.json'];
+  const appFilePaths = ['index.html', 'styles.css', 'main.js', 'publish.js', 'capture.js', 'offline-ai.js', 'app.webmanifest', 'sitesaver-icon.svg', 'locales/en.json', 'miniapp.i18n.json'];
   const githubStatus = byId('githubStatus');
   const pagesStatus = byId('pagesStatus');
   const scraperStatus = byId('scraperStatus');
@@ -183,6 +183,10 @@ export function initPublish({ t, showToast }) {
             throw new Error(t('publish.pushIndexMismatch'));
           }
         }
+        if (path === 'main.js') {
+          const source = await blob.text();
+          if (!source.includes("'./capture.js'") || !source.includes("'./offline-ai.js'")) throw new Error(t('publish.pushModulesMissing'));
+        }
         const fileName = path.split('/').pop();
         entries.push({ path, file: new File([blob], fileName, { type: blob.type || 'application/octet-stream' }) });
       }
@@ -279,6 +283,15 @@ export function initPublish({ t, showToast }) {
     }
     return text + decoder.decode();
   };
+  const fetchTimed = async (url, options = {}) => {
+    const controller = new AbortController();
+    const timer = setTimeout(() => controller.abort(), 30000);
+    try { return await fetch(url, { ...options, signal: controller.signal }); }
+    catch (error) {
+      if (error.name === 'AbortError') throw new Error(t('publish.requestTimeout'));
+      throw error;
+    } finally { clearTimeout(timer); }
+  };
   const discover = (html, baseUrl) => {
     const doc = new DOMParser().parseFromString(html, 'text/html');
     const found = [];
@@ -356,7 +369,7 @@ export function initPublish({ t, showToast }) {
     else {
       try {
         status(scraperStatus, t('publish.discovering'), 'busy');
-        const response = await fetch(first.href, { credentials: 'omit', redirect: 'follow' });
+        const response = await fetchTimed(first.href, { credentials: 'omit', redirect: 'follow' });
         const finalUrl = resourceUrl(response.url || first.href);
         if (!response.ok) throw new Error(t('publish.httpFailure', { status: response.status }));
         const html = await readLimited(response, 1000000, t('publish.pageLimit'));
@@ -380,7 +393,7 @@ export function initPublish({ t, showToast }) {
         seen.add(target);
         status(scraperStatus, t('publish.fetchProgress', { current: seen.size, total: Math.min(30, Math.max(queue.length, seen.size)) }), 'busy');
         try {
-          const response = await fetch(target, { credentials: 'omit', redirect: 'follow' });
+          const response = await fetchTimed(target, { credentials: 'omit', redirect: 'follow' });
           const finalUrl = resourceUrl(response.url || target);
           if (!response.ok) throw new Error(t('publish.httpFailure', { status: response.status }));
           if (!isResource(finalUrl.href)) throw new Error(t('publish.redirectType'));
@@ -440,11 +453,25 @@ export function initPublish({ t, showToast }) {
     const panels = Array.from(document.querySelectorAll('[data-panel]'));
     const ids = Array.from(document.querySelectorAll('[id]')).map((element) => element.id);
     const duplicates = ids.filter((id, index) => ids.indexOf(id) !== index);
-    const brokenNav = Array.from(document.querySelectorAll('[data-view]')).filter((button) => !document.querySelector(`[data-panel="${button.dataset.view}"]`));
+    const brokenNav = Array.from(document.querySelectorAll('[data-view]')).filter((button) => button.dataset.view !== 'new' && !document.querySelector(`[data-panel="${button.dataset.view}"]`));
     const unlabeled = Array.from(document.querySelectorAll('input:not([type="hidden"]),select,textarea')).filter((control) => !control.labels?.length && !control.getAttribute('aria-label') && !control.closest('label'));
     const untitled = panels.filter((panel) => !panel.querySelector('h1,h2'));
     const structuralPass = duplicates.length === 0 && brokenNav.length === 0 && unlabeled.length === 0 && untitled.length === 0;
     results.push({ pass: structuralPass, text: t('publish.testDom', { panels: panels.length, duplicateIds: duplicates.length, brokenNav: brokenNav.length, unlabeled: unlabeled.length, untitled: untitled.length }) });
+    const requiredControls = ['downloadForm', 'siteUrl', 'maxPages', 'formNotice', 'offlineModel', 'offlineInstall', 'offlinePrompt', 'offlineAsk', 'runScraper', 'exportScrape', 'runAudit'];
+    const missingControls = requiredControls.filter((id) => !byId(id));
+    results.push({ pass: missingControls.length === 0 && panels.length >= 8, text: t('publish.testCapabilities', { missing: missingControls.length ? missingControls.join(', ') : t('publish.noneMissing'), views: panels.length }) });
+    const appShell = Boolean(document.querySelector('script[type="module"][src="main.js"],script[type="module"][src="./main.js"]') && document.querySelector('link[rel="stylesheet"][href="styles.css"],link[rel="stylesheet"][href="./styles.css"]'));
+    results.push({ pass: appShell, text: t('publish.testAppShell') });
+    const viewNav = Array.from(document.querySelectorAll('.nav-item[data-view]'));
+    let navigationFailures = 0;
+    viewNav.forEach((button) => {
+      button.click();
+      const expected = button.dataset.view === 'new' ? 'dashboard' : button.dataset.view;
+      if (byId(`${expected}View`)?.hidden !== false) navigationFailures += 1;
+    });
+    byId('mainNavigation').querySelector('[data-view="publish"]')?.click();
+    results.push({ pass: viewNav.length >= 8 && navigationFailures === 0, text: t('publish.testNavigation', { count: viewNav.length, failed: navigationFailures }) });
     results.forEach((result) => {
       const line = document.createElement('div');
       line.className = 'audit-line';

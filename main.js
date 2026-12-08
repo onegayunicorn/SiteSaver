@@ -1,4 +1,6 @@
 import { initPublish } from './publish.js';
+import { initCapture } from './capture.js';
+import { initOfflineAI } from './offline-ai.js';
 
 let fallbackCatalog = {};
 const catalogPromise = fetch(new URL('./locales/en.json', import.meta.url), { cache: 'no-store' })
@@ -202,6 +204,15 @@ document.addEventListener('DOMContentLoaded', async () => {
       addArtifactLink('downloads.html', artifacts.html, true);
       addArtifactLink('downloads.open', artifacts.preview, false);
       addArtifactLink('downloads.report', artifacts.report, true);
+      if (item.archiveId) {
+        const archiveButton = document.createElement('button');
+        archiveButton.type = 'button';
+        archiveButton.textContent = t('downloads.html');
+        archiveButton.dataset.captureDownload = String(item.archiveId);
+        archiveButton.dataset.captureName = `sitesaver-archive-${String(item.archiveId).slice(0, 8)}.html`;
+        archiveButton.setAttribute('aria-label', t('downloads.html'));
+        actions.append(archiveButton);
+      }
       if (item.fileLocation) {
         const copy = document.createElement('button');
         copy.type = 'button';
@@ -330,51 +341,17 @@ document.addEventListener('DOMContentLoaded', async () => {
     renderHistory();
     showToast(saved ? t('messages.historyCleared') : t('messages.historyClearedLocal'));
   });
-  form.addEventListener('submit', async (event) => {
-    event.preventDefault();
-    if (submitButton.disabled) return;
-    const raw = urlInput.value.trim().replace(/^https?:\/\//i, '').replace(/\/$/, '');
-    let parsed;
-    try { parsed = new URL(`https://${raw}`); } catch (error) { parsed = null; }
-    if (!parsed || !parsed.hostname.includes('.') || !['http:', 'https:'].includes(parsed.protocol)) {
-      notice.textContent = t('messages.invalidUrl');
-      notice.className = 'form-notice error';
-      notice.hidden = false;
-      urlInput.focus();
-      return;
-    }
-    const selectedPages = Math.min(500, Math.max(1, Number(pagesInput.value) || 1));
-    const requestSettings = {
-      concurrency: Math.min(12, Math.max(1, Number(byId('concurrency').value) || settings.concurrency)),
-      delay: Math.min(10000, Math.max(0, Number(byId('requestDelay').value) || 0)),
-      timeout: settings.timeout,
-      scrollDelay: settings.scrollDelay,
-      crossOrigin: settings.crossOrigin,
-      lazyLoad: settings.lazyLoad,
-      stripAnalytics: settings.stripAnalytics,
-      captureRequests: settings.captureRequests,
-      fetchInterceptor: settings.fetchInterceptor
-    };
-    const item = { url: parsed.href, type: 'static_html', pages: selectedPages, depth: depthInput.value, assets: getAssetNames(), ...requestSettings, status: 'request_saved', created: new Date().toISOString() };
-    submitButton.disabled = true;
-    submitButton.setAttribute('aria-busy', 'true');
-    submitLabel.textContent = t('messages.savingRequest');
-    notice.hidden = true;
-    try {
+  initCapture({
+    t,
+    onCaptured: async (item) => {
       history.unshift(item);
       history = history.slice(0, 80);
       const saved = await safeWrite(HISTORY_KEY, history);
       renderHistory();
-      notice.textContent = t('messages.requestSaved', { domain: parsed.hostname });
-      notice.className = 'form-notice';
-      notice.hidden = false;
-      showToast(saved ? t('messages.requestToast') : t('messages.requestLocal'));
-    } finally {
-      submitButton.disabled = false;
-      submitButton.removeAttribute('aria-busy');
-      submitLabel.textContent = t('form.submit');
+      showToast(saved ? t('capture.historySaved') : t('capture.historyLocal'));
     }
   });
+  initOfflineAI({ t, read: safeRead, write: safeWrite });
   byId('featureForm').addEventListener('submit', async (event) => {
     event.preventDefault();
     const featureForm = event.currentTarget;

@@ -12,14 +12,14 @@
   },
   "form": {
     "title": "Download Website", "local": "Private", "urlLabel": "WEBSITE URL",
-    "urlPlaceholder": "example.com", "staticHtml": "Static HTML", "localHint": "Only the request is saved; live capture is unavailable",
+    "urlPlaceholder": "example.com", "staticHtml": "Offline HTML reader", "localHint": "Capture pages your browser is allowed to read",
     "depth": "CRAWL DEPTH", "maxPages": "MAX PAGES", "depthOne": "This page only", "depthTwo": "2 levels",
     "depthThree": "3 levels", "depthFive": "5 levels", "include": "INCLUDE", "advanced": "Advanced options",
     "concurrency": "Concurrent downloads", "delay": "Request delay (ms)", "submit": "Download Website"
   },
   "assets": { "images": "Images", "fonts": "Fonts", "video": "Video", "audio": "Audio" },
   "summary": {
-    "ready": "Ready to Download", "description": "Review your options and save a capture request.", "url": "Site URL",
+    "ready": "Ready to Capture", "description": "Capture readable pages and save an offline HTML archive.", "url": "Site URL",
     "type": "Type", "depth": "Crawl depth", "pages": "Max pages", "included": "Included",
     "levels": "{count} levels", "pageCount": "{count} pages", "none": "None selected"
   },
@@ -55,28 +55,42 @@
   "tools": {
     "eyebrow": "CAPTURE WORKSPACE", "title": "Capture Tools",
     "subtitle": "Set up a capture or explore the tools planned for SiteSaver.",
-    "page": "Page Capture", "pageStatus": "Setup available · capture service not connected",
-    "pageDesc": "Set up a single-page archive request.", "crawl": "Site Crawl",
+    "page": "Page Capture", "pageStatus": "Capture pages your browser can access",
+    "pageDesc": "Capture one readable page and download an offline HTML reader.", "crawl": "Site Crawl",
     "crawlDesc": "Choose crawl depth, page limit, and assets.", "screenshot": "Screenshot",
     "screenshotDesc": "Create a full-page image of a website.", "pdf": "PDF Export",
     "pdfDesc": "Prepare a printer-friendly copy.", "assets": "Asset Selector",
     "assetsDesc": "Choose the asset types for future requests.", "rules": "Capture Rules",
     "rulesDesc": "Advanced include and exclude patterns.", "preview": "Capture Preview",
     "previewDesc": "Review pages and assets before capture.", "setupStatus": "Setup available",
-    "configure": "Configure", "notConnected": "Capture service is not connected; this saves a request only.",
+    "configure": "Configure", "notConnected": "Browser capture is limited to same-site pages the browser allows it to read.",
     "comingSoon": "Coming soon", "unavailable": "Unavailable", "settingsAvailable": "Settings available",
     "openSettings": "Open settings"
   },
   "offline": {
     "eyebrow": "OPTIONAL ON-DEVICE TOOLS", "title": "Offline AI", "manage": "Details",
-    "subtitle": "Explore model availability for private, on-device help with saved pages.",
-    "noVerified": "No verified, compatible model downloads are available here yet.",
-    "unavailable": "No models installed",
-    "verifyNote": "We only list models after availability, device compatibility, and license information are verified. Nothing here is currently offered as a download.",
-    "storageLabel": "Storage used", "storageUnknown": "Unavailable", "modelStatus": "Model status",
-    "noneInstalled": "No model installed", "runMode": "Run location", "notAvailable": "Not available",
-    "downloadModel": "Download model", "summarize": "Summarize saved page", "ask": "Ask about a capture",
-    "search": "Search saved pages", "localNote": "Local processing is only available after a compatible model is installed and verified."
+    "subtitle": "Load a compact text model for private, on-device responses.", "noVerified": "A small local text model is available to download and try.", "unavailable": "Model download available", "deviceBadge": "Runs on this device",
+    "modelTitle": "Choose an optional local text model", "modelIntro": "The first load downloads model files from Hugging Face and caches them in this browser. Later text generation runs on your device; cache retention depends on your browser.",
+    "chooseModel": "MODEL OPTION", "smallModel": "SmolLM2 135M · about 181 MB", "mediumModel": "SmolLM2 360M · about 386 MB",
+    "downloadSize": "Download size", "modelDetails": "Model details", "storageLabel": "Browser cache", "storageUnknown": "Not checked",
+    "modelStatus": "Model status", "statusAvailable": "Available to load", "runMode": "Run location", "localDevice": "On this device",
+    "notInstalled": "Not loaded yet", "cached": "Model files may remain cached", "active": "Loaded for this visit", "downloadModel": "Download / load model", "loadModel": "Load browser-cached model",
+    "ask": "Generate answer locally", "promptLabel": "ASK THE LOCAL MODEL", "promptPlaceholder": "Ask a short question or request a summary",
+    "modelCaution": "These compact models can be inaccurate. Initial setup needs a connection, substantial free storage, and a supported browser. No data is sent to a model API.",
+    "installHint": "Choose Download / load model to fetch model files. This may take several minutes.", "cachedHint": "Model files may be cached. Load the model to use it in this visit.",
+    "preparing": "Starting the local model…", "downloadingFile": "Loading model file: {name}", "downloadingProgress": "Loading model files… {percent}%",
+    "ready": "Local model is ready on this device.", "thinking": "Generating locally…", "answerReady": "Local response generated.",
+    "promptRequired": "Enter a prompt or question first.", "emptyAnswer": "No response was returned. Try a shorter prompt.",
+    "runtimeError": "The browser model runtime did not load.", "loadError": "Could not load the model. Check your connection, available storage, and browser support, then try again.",
+    "generateError": "Local generation failed. Try a shorter prompt or load the model again."
+  },
+  "capture": {
+    "limits": "Captures up to 15 readable same-site pages, skips most page assets, and is subject to browser access and site CORS rules.",
+    "invalidAddress": "Enter a public website address that starts with http:// or https://.", "progress": "Capturing page {current} of at most {max}…",
+    "completed": "Offline reader created with {count} page(s). Choose Download offline HTML to save it.", "downloadArchive": "Download offline HTML",
+    "archiveLimit": "This capture reached the safe size limit. Lower the page limit and try again.", "noPages": "The browser could not read this page. Check the address and the site’s CORS access.", "notHtml": "This address did not return a readable HTML page.",
+    "timeout": "The site took too long to respond. Try again or reduce the page limit.", "failed": "Capture could not be completed. Check the address and browser access.",
+    "archiveMissing": "This archived file is no longer available in this browser.", "historySaved": "Offline archive added to history.", "historyLocal": "Archive created; browser storage could not keep its history entry."
   },
   "feature": {
     "title": "Request for miniapps.ai", "teaser": "Suggest what would make your offline archive workflow better.",
@@ -102,7 +116,7 @@
     "commitLabel": "Commit message", "verifyButton": "Verify token & repository", "chooseFiles": "Choose files",
     "chooseFolder": "Choose folder", "noFiles": "No files selected.", "pushAppButton": "Push app files to repo", "commitButton": "Commit selected files",
     "pushLoading": "Preparing {count} app files…", "pushFetchProgress": "Loading {current} of {total}: {path}",
-    "pushOriginError": "App file loading was blocked because it left this site.", "pushReadError": "Could not load {path} from the running app.", "pushIndexMismatch": "The fetched index.html is not the current SiteSaver dashboard entry page, so nothing was committed.",
+    "pushOriginError": "App file loading was blocked because it left this site.", "pushReadError": "Could not load {path} from the running app.", "pushIndexMismatch": "The fetched index.html is not the current SiteSaver dashboard entry page, so nothing was committed.", "pushModulesMissing": "The dashboard entry script is missing a required feature module, so nothing was committed.",
     "pushConfirmReady": "Ready to commit to the repository root of {repo}. index.html and the dashboard files will replace or add their root-level versions.", "pushReadFailed": "Could not gather app files. Choose a folder manually and try again.", "pushCanceled": "Push canceled. No commit was created.",
     "githubIdle": "Verify access, then choose files to publish.", "permissionSummary": "What permissions does this need?",
     "permissionHelp": "The token needs repository Contents read/write permission. Pages publishing may need Pages permission too. Never paste a token into a shared device.",
@@ -133,14 +147,17 @@
     "installPrompted": "Choose Install in the browser prompt to finish.", "installDone": "App installation completed.",
     "scrapeCount": "Fetched {ok} resource(s); {failed} could not be read.", "scrapeLimit": "The selection exceeds the safe file count or size limit.",
     "auditSummary": "Audit finished: {passed} passed, {failed} needs attention.", "testValidUrl": "Valid public URL checks", "testBadUrl": "Private URL blocking check",
-    "testExtensions": "Supported resource type checks", "corsError": "The browser blocked this request (often due to CORS). Try a direct public asset URL or allow access on that site."
+    "testExtensions": "Supported resource type checks", "testCapabilities": "Required capability controls present · {views} views · missing: {missing}",
+    "noneMissing": "none", "testAppShell": "Entry module and stylesheet are linked from the app page", "testNavigation": "Sidebar navigation · {count} destinations · {failed} failed",
+    "requestTimeout": "The request timed out after 30 seconds. Try a smaller or faster public resource.",
+    "corsError": "The browser blocked this request (often due to CORS). Try a direct public asset URL or allow access on that site."
   },
   "help": {
     "eyebrow": "HERE TO HELP", "title": "A little more about SiteSaver",
     "subtitle": "Keep a useful copy of the web, ready when you are.",
     "aboutTitle": "Your website archive, made simple",
     "aboutText": "SiteSaver is designed to help you keep a portable copy of the websites you love for offline reading, learning, and reference.",
-    "prototypeNote": "This dashboard is a front-end preview. Capturing live websites and creating ZIP archives requires a connected capture service or browser extension.",
+    "prototypeNote": "Browser capture can save readable same-site page text as an offline HTML reader. Full asset mirroring, screenshots, and ZIP archives require a connected capture service or browser extension.",
     "featuresTitle": "Designed for better archives",
     "featureOne": "Organize website requests with crawl depth and page limits.",
     "featureTwo": "Choose which asset types to include in your archive.",
@@ -158,8 +175,8 @@
     "settingsSaved": "Your preferences have been saved.", "historyEmpty": "Your history is already empty.",
     "historyCleared": "History cleared.", "historyClearedLocal": "History cleared for this visit.",
     "invalidUrl": "Enter a valid website address, such as example.com.",
-    "requestSaved": "Request for {domain} added to your history. Website capture is not connected yet.",
-    "requestToast": "Download request saved to your history.",
+    "requestSaved": "Request for {domain} added to your history.",
+    "requestToast": "Capture request saved to your history.",
     "requestLocal": "Request added for this visit. Persistent storage isn’t available.",
     "savingRequest": "Saving request…"
   }
